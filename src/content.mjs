@@ -54,7 +54,7 @@ export const content = {
       hero: {
         title: 'Hotéis e restaurantes mais rentáveis, do conceito à operação.',
         text: 'Pré-abertura, rentabilidade, F&B e aplicações de IA para proprietários e investidores.',
-        quote: 'Colaboradores bem formados e motivados são o que transforma um espaço numa experiência inesquecível.',
+        quote: 'A hospitalidade é um ofício. Faz-se todos os dias, em cada detalhe.',
         linkedin: 'Ver perfil no LinkedIn',
       },
       audiences: {
@@ -357,7 +357,7 @@ export const content = {
       hero: {
         title: 'More profitable hotels and restaurants, from concept to operation.',
         text: 'Pre-opening, profitability, F&B and AI applications for owners and investors.',
-        quote: 'Well-trained, motivated people are what turn a space into an unforgettable experience.',
+        quote: 'Hospitality is a craft, practised every day, in every detail.',
         linkedin: 'View LinkedIn profile',
       },
       audiences: {
