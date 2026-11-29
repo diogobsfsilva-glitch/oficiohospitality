@@ -206,8 +206,7 @@ h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-heig
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
 }
 .hero-quote { position: relative; margin: 0; }
-.hero-quote p { font-family: var(--serif); font-style: italic; font-size: clamp(1.9rem, 2.8vw, 2.5rem); line-height: 1.2; margin: 0 0 1.25rem; padding-bottom: 0.1em; }
-.hero-quote footer { color: var(--panel-muted); font-size: 0.98rem; }
+.hero-quote p { font-family: var(--serif); font-style: italic; font-size: clamp(1.9rem, 2.8vw, 2.5rem); line-height: 1.2; margin: 0; padding-bottom: 0.1em; }
 .hero-panel-link {
   position: relative; display: inline-flex; align-items: center; gap: 0.55em; margin-top: 2rem; padding-top: 1.25rem;
   border-top: 1px solid color-mix(in srgb, var(--panel-ink) 35%, transparent);

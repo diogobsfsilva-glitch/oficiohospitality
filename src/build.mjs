@@ -254,7 +254,6 @@ function homeBody(lang) {
     <aside class="hero-panel">
       <blockquote class="hero-quote">
         <p>“${esc(h.hero.quote)}”</p>
-        <footer>${esc(config.person)}</footer>
       </blockquote>
       <a class="hero-panel-link" href="${esc(config.linkedin)}" target="_blank" rel="noopener">${icon('linkedin-logo')}${esc(h.hero.linkedin)}${icon('arrow-up-right')}</a>
     </aside>
