@@ -41,6 +41,9 @@ export const content = {
     },
 
     finalCta: {
+      eyebrow: 'Contacto',
+      labels: { email: 'E-mail', whatsapp: 'WhatsApp', linkedin: 'LinkedIn' },
+      form: 'Escrever pelo formulário',
       title: 'Tem um projeto em mãos?',
       text: 'Uma primeira conversa, sem compromisso. Costuma chegar para perceber onde está o problema e se faz sentido trabalharmos juntos.',
       or: 'Também pode',
@@ -58,7 +61,15 @@ export const content = {
         text: 'Para proprietários e investidores que vão abrir um hotel, lançar um restaurante ou perceber porque é que as contas não fecham.',
         quote: 'A hospitalidade é um ofício. Faz-se todos os dias, em cada detalhe.',
         linkedin: 'Ver perfil no LinkedIn',
+        kicker: 'Consultoria em hotelaria e restauração · Portugal',
+        facts: [
+          { n: '6 hotéis', t: 'na atual direção de operações do fundador' },
+          { n: '666 quartos', t: 'e 520 colaboradores sob a mesma direção' },
+          { n: '3 aberturas', t: 'de hotéis, da obra à equipa estável' },
+          { n: '7 áreas', t: 'de trabalho, da pré-abertura ao luxo' },
+        ],
       },
+      eyebrows: { audiences: 'Para quem', services: 'Serviços', luxury: 'Luxo', approach: 'Abordagem', gallery: 'Equipas', method: 'Método' },
       audiences: {
         title: 'Para proprietários de hotéis e de restaurantes',
         hotels: {
@@ -300,7 +311,7 @@ export const content = {
       photoMissing: 'Fotografia por enviar',
       bio: [
         'Diogo Fonseca e Silva fundou a Ofício Hospitality para pôr ao serviço de proprietários e investidores aquilo que aprendeu a dirigir hotéis e restaurantes por dentro.',
-        'A experiência vem da direção de operações de um grupo hoteleiro português com seis hotéis, 666 quartos e 520 colaboradores, com 16 diretores e responsáveis de área a reportar-lhe diretamente. Esteve à frente da abertura de três hotéis, desde a obra e o recrutamento até as equipas estarem estáveis, nos primeiros meses.',
+        'É atualmente diretor geral de operações de um grupo hoteleiro português com seis hotéis, 666 quartos e 520 colaboradores, com 16 diretores e responsáveis de área a reportar-lhe diretamente. Esteve à frente da abertura de três hotéis, desde a obra e o recrutamento até as equipas estarem estáveis, nos primeiros meses.',
         'Conhece bem a parte que não aparece nas fotografias: escalas, custos com pessoal, food cost, contas de exploração e a relação entre o operador e o proprietário. Também desenvolve aplicações de inteligência artificial para hotelaria, pensadas para tirar trabalho repetitivo às equipas.',
         'Parte de uma ideia simples. A hospitalidade é um ofício, e faz-se com equipas bem preparadas, padrões claros e números que se percebem.',
       ],
@@ -579,6 +590,9 @@ export const content = {
     },
 
     finalCta: {
+      eyebrow: 'Contact',
+      labels: { email: 'E-mail', whatsapp: 'WhatsApp', linkedin: 'LinkedIn' },
+      form: 'Use the contact form',
       title: 'Working on a project?',
       text: 'A first conversation, with no commitment. It is usually enough to see where the problem lies and whether it makes sense to work together.',
       or: 'You can also',
@@ -595,7 +609,15 @@ export const content = {
         text: 'For owners and investors who are opening a hotel, launching a restaurant or trying to work out why the numbers don\'t add up.',
         quote: 'Hospitality is a craft, practised every day, in every detail.',
         linkedin: 'View LinkedIn profile',
+        kicker: 'Hotel and restaurant advisory · Portugal',
+        facts: [
+          { n: '6 hotels', t: 'under the founder\'s current operational leadership' },
+          { n: '666 rooms', t: 'and 520 employees under the same leadership' },
+          { n: '3 openings', t: 'of hotels, from construction to a settled team' },
+          { n: '7 areas', t: 'of work, from pre-opening to luxury' },
+        ],
       },
+      eyebrows: { audiences: 'Who we work for', services: 'Services', luxury: 'Luxury', approach: 'Approach', gallery: 'Teams', method: 'Method' },
       audiences: {
         title: 'For hotel and restaurant owners',
         hotels: {
@@ -835,7 +857,7 @@ export const content = {
       photoMissing: 'Photo to come',
       bio: [
         'Diogo Fonseca e Silva founded Ofício Hospitality to put what he learned running hotels and restaurants from the inside at the service of owners and investors.',
-        'His experience comes from leading operations at a Portuguese hotel group with six hotels, 666 rooms and 520 employees, with 16 directors and department heads reporting directly to him. He led the opening of three hotels, from construction and recruitment until the teams had settled in during the first months.',
+        'He is currently chief operating officer of a Portuguese hotel group with six hotels, 666 rooms and 520 employees, with 16 directors and department heads reporting directly to him. He led the opening of three hotels, from construction and recruitment until the teams had settled in during the first months.',
         'He knows the side that never shows in the photographs: rotas, payroll costs, food cost, P&Ls and the relationship between operator and owner. He also builds artificial intelligence applications for hospitality, designed to take repetitive work off teams.',
         'He starts from a simple idea. Hospitality is a craft, built on well-prepared teams, clear standards and numbers that make sense.',
       ],

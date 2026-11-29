@@ -115,16 +115,19 @@ function header(lang, key, path) {
 
 function finalCta(lang, path) {
   const t = content[lang];
-  const telHref = config.phone ? `tel:${config.phone.replace(/\s/g, '')}` : '#';
+  const c = t.finalCta;
   return `
 <section class="final-cta" aria-labelledby="final-cta-title">
-  <div class="wrap final-cta-inner reveal">
-    <h2 id="final-cta-title">${esc(t.finalCta.title)}</h2>
-    <p>${esc(t.finalCta.text)}</p>
-    <div class="final-cta-actions">
-      <a class="btn btn-light" href="${href(path, PAGES.contact[lang])}">${esc(t.cta.contact)}${icon('arrow-right')}</a>
-      <p class="final-cta-alt">${esc(t.finalCta.or)} <a href="${whatsappHref(t)}" target="_blank" rel="noopener">${esc(t.finalCta.whatsapp)}</a> ${esc(t.finalCta.orWord)} <a href="${telHref}">${esc(t.finalCta.call)}${config.phone ? ` ${esc(config.phone).replace(/ /g, '&nbsp;')}` : ''}</a>.</p>
-    </div>
+  <div class="wrap">
+    <p class="eyebrow reveal">${esc(c.eyebrow)}</p>
+    <h2 id="final-cta-title" class="reveal">${esc(c.title)}</h2>
+    <p class="final-cta-text reveal">${esc(c.text)}</p>
+    <dl class="contact-cols reveal">
+      <div><dt>${esc(c.labels.email)}</dt><dd>${config.email ? `<a href="mailto:${esc(config.email)}">${esc(config.email)}</a>` : ph('', 'email', t)}</dd></div>
+      <div><dt>${esc(c.labels.whatsapp)}</dt><dd>${config.whatsapp ? `<a href="${whatsappHref(t)}" target="_blank" rel="noopener">${esc(whatsappDisplay())}</a>` : ph('', 'whatsapp', t)}</dd></div>
+      <div><dt>${esc(c.labels.linkedin)}</dt><dd><a href="${esc(config.linkedin)}" target="_blank" rel="noopener">in/diogo-fonseca-e-silva</a></dd></div>
+    </dl>
+    <a class="btn btn-ghost reveal" href="${href(path, PAGES.contact[lang])}#formulario">${esc(c.form)}${icon('arrow-right')}</a>
   </div>
 </section>`;
 }
@@ -215,8 +218,8 @@ function page({ lang, key, title, description, body, includeFinalCta = true }) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#100E0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#161616">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="${versioned(path, 'img/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${versioned(path, 'img/apple-touch-icon.png')}">
 <link rel="preload" href="${asset(path, 'fonts/cormorant-garamond-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -257,27 +260,25 @@ function homeBody(lang) {
       </article>`;
     return `
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div class="hero-copy">
       <h1>${esc(h.hero.title)}</h1>
+      <p class="hero-kicker">${esc(h.hero.kicker)}</p>
       <p class="lead">${esc(h.hero.text)}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="${contactUrl}">${esc(t.cta.contact)}${icon('arrow-right')}</a>
-        <a class="btn btn-ghost" href="${svcHref()}">${esc(t.cta.services)}</a>
-      </div>
     </div>
-    <aside class="hero-panel">
-      <blockquote class="hero-quote">
-        <p>“${esc(h.hero.quote)}”</p>
-      </blockquote>
-      <a class="hero-panel-link" href="${esc(config.linkedin)}" target="_blank" rel="noopener">${icon('linkedin-logo')}${esc(h.hero.linkedin)}${icon('arrow-up-right')}</a>
-    </aside>
+    <dl class="hero-facts">
+      ${h.hero.facts.map((f) => `<div><dt>${esc(f.n)}</dt><dd>${esc(f.t)}</dd></div>`).join('')}
+    </dl>
+    <div class="actions">
+      <a class="btn btn-primary" href="${contactUrl}">${esc(t.cta.contact)}${icon('arrow-right')}</a>
+      <a class="btn btn-ghost" href="${svcHref()}">${esc(t.cta.services)}</a>
+    </div>
   </div>
 </section>
 
-
 <section class="section audiences" aria-labelledby="aud-title">
   <div class="wrap">
+    <p class="eyebrow reveal">${esc(h.eyebrows.audiences)}</p>
     <h2 id="aud-title" class="reveal">${esc(h.audiences.title)}</h2>
     <div class="audience-grid">
       ${audience(h.audiences.hotels, 'hotels', 'quarto-lencol')}
@@ -289,6 +290,7 @@ function homeBody(lang) {
 <section class="section services-overview" aria-labelledby="svc-title">
   <div class="wrap svc-grid">
     <div class="svc-head">
+      <p class="eyebrow reveal">${esc(h.eyebrows.services)}</p>
       <h2 id="svc-title" class="reveal">${esc(h.servicesTitle)}</h2>
       <p class="reveal">${esc(h.servicesText)}</p>
       <a class="link-arrow reveal" href="${svcHref()}">${esc(t.cta.allServices)}${icon('arrow-right')}</a>
@@ -309,6 +311,7 @@ function homeBody(lang) {
 <section class="section lux-teaser" aria-labelledby="lux-teaser-title">
   <div class="wrap lux-teaser-grid">
     <div class="reveal">
+      <p class="eyebrow">${esc(h.eyebrows.luxury)}</p>
       <h2 id="lux-teaser-title">${esc(h.luxury.title)}</h2>
       <p>${esc(h.luxury.text)}</p>
       <a class="btn btn-light" href="${href(path, PAGES.luxury[lang])}">${esc(h.luxury.link)}${icon('arrow-right')}</a>
@@ -321,15 +324,26 @@ function homeBody(lang) {
 
 <section class="section approach" aria-labelledby="approach-title">
   <div class="wrap approach-grid">
-    <h2 id="approach-title" class="approach-title reveal">${esc(h.approach.title)}</h2>
+    <div>
+      <p class="eyebrow reveal">${esc(h.eyebrows.approach)}</p>
+      <h2 id="approach-title" class="approach-title reveal">${esc(h.approach.title)}</h2>
+    </div>
     <div class="principles">
       ${h.approach.principles.map((p) => `<div class="principle reveal"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}
     </div>
   </div>
 </section>
 
+<section class="quote-band" aria-label="${esc(h.hero.quote)}">
+  <div class="wrap">
+    <blockquote class="reveal"><p>“${esc(h.hero.quote)}”</p></blockquote>
+    <a class="link-arrow reveal" href="${esc(config.linkedin)}" target="_blank" rel="noopener">${esc(h.hero.linkedin)}${icon('arrow-up-right')}</a>
+  </div>
+</section>
+
 <section class="section gallery" aria-labelledby="gallery-title">
   <div class="wrap">
+    <p class="eyebrow reveal">${esc(h.eyebrows.gallery)}</p>
     <h2 id="gallery-title" class="reveal">${esc(h.gallery)}</h2>
     <ul class="gallery-grid">
       ${GALLERY.map((k) => `<li class="reveal">${photo(path, k, lang, { sizes: '(max-width: 560px) 50vw, (max-width: 860px) 33vw, 190px' })}</li>`).join('')}
@@ -339,6 +353,7 @@ function homeBody(lang) {
 
 <section class="section method" aria-labelledby="method-title">
   <div class="wrap">
+    <p class="eyebrow reveal">${esc(h.eyebrows.method)}</p>
     <h2 id="method-title" class="reveal">${esc(h.method.title)}</h2>
     <ol class="steps">
       ${h.method.steps.map((st) => `<li class="step reveal"><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></li>`).join('')}
