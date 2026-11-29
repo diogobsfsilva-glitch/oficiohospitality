@@ -48,6 +48,11 @@ export const PHOTOS = {
     alt: { pt: 'Cartas de restaurante em pranchetas sobre uma mesa', en: 'Restaurant menus on clipboards on a table' },
     source: 'Imagens do cliente (direitos próprios)', url: '',
   },
+  diogo: {
+    ratio: [2, 3], widths: [640, 1200],
+    alt: { pt: 'Diogo Fonseca e Silva', en: 'Diogo Fonseca e Silva' },
+    source: 'Fotografia do cliente (direitos próprios), fundo desfocado', url: '',
+  },
   'equipa-quarto': { ratio: [4, 5], widths: [240], alt: { pt: 'Governanta a preparar a cama de um quarto', en: 'Housekeeper preparing a bed' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
   'equipa-room-service': { ratio: [4, 5], widths: [240], alt: { pt: 'Empregado com um carrinho de serviço de quartos', en: 'Waiter with a room service trolley' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
   'equipa-bar': { ratio: [4, 5], widths: [240], alt: { pt: 'Bartender a servir um cocktail', en: 'Bartender pouring a cocktail' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
