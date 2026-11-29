@@ -4,6 +4,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { content, PAGES } from './content.mjs';
 
@@ -31,7 +32,7 @@ const icon = (name) => ICONS[name] || '';
 // Logotipo (proposta A) em contornos, a herdar a cor do texto para funcionar em fundo claro, azul e no modo escuro.
 const LOGO = readFileSync(join(ROOT, 'brand/oficio-logo-tinta.svg'), 'utf8')
   .trim()
-  .replace(/ width="[^"]*" height="[^"]*"/, '')
+  .replace(/ width="([^"]*)" height="([^"]*)"/, (m, w, h) => ` width="${Math.round(w * 52 / h)}" height="52"`)
   .replace(' role="img" aria-label="Ofício Hospitality"', ' aria-hidden="true" focusable="false"')
   .replace(/<title>.*?<\/title>/, '')
   .replace('fill="#15171C"', 'fill="currentColor"')
@@ -46,6 +47,9 @@ function href(fromPath, toPath, hash = '') {
   const url = (prefix === './' && target) ? target : prefix + target;
   return (url || './') + (hash ? `#${hash}` : '');
 }
+// Impressão digital do conteúdo: muda o endereço sempre que o ficheiro muda, para o browser não usar uma cópia antiga.
+const fingerprint = (file) => createHash('sha256').update(readFileSync(join(ROOT, 'src/assets', file))).digest('hex').slice(0, 10);
+const versioned = (fromPath, file) => `${asset(fromPath, file)}?v=${fingerprint(file)}`;
 const asset = (fromPath, file) => {
   const depth = fromPath.split('/').filter(Boolean).length;
   return (depth ? '../'.repeat(depth) : '') + 'assets/' + file;
@@ -199,11 +203,11 @@ function page({ lang, key, title, description, body, includeFinalCta = true }) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F2F1EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="${asset(path, 'img/favicon.svg')}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${asset(path, 'img/apple-touch-icon.png')}">
+<link rel="icon" href="${versioned(path, 'img/favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${versioned(path, 'img/apple-touch-icon.png')}">
 <link rel="preload" href="${asset(path, 'fonts/cormorant-garamond-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${asset(path, 'fonts/instrument-sans-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${asset(path, 'css/site.css')}">
+<link rel="stylesheet" href="${versioned(path, 'css/site.css')}">
 <script>document.documentElement.classList.add('js')</script>
 ${key === 'home' ? jsonLd(lang) : ''}
 </head>
@@ -214,7 +218,7 @@ ${body(path)}
 ${includeFinalCta ? finalCta(lang, path) : ''}
 </main>
 ${footer(lang, path)}
-<script src="${asset(path, 'js/site.js')}" defer></script>
+<script src="${versioned(path, 'js/site.js')}" defer></script>
 </body>
 </html>
 `;
