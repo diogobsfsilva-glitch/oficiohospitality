@@ -1,0 +1,11 @@
+{
+  "name": "oficio-hospitality",
+  "private": true,
+  "description": "Website da Ofício Hospitality (consultoria em hotelaria e restauração).",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "preview": "node src/build.mjs --preview",
+    "og": "node scripts/og.cjs",
+    "serve": "npm run build && npx --yes serve dist"
+  }
+}
