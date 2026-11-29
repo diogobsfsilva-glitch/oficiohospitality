@@ -26,7 +26,11 @@ Depois de editar, gerar o site:
 npm run build
 ```
 
-O resultado fica em `dist/`, pronto a publicar em qualquer alojamento estático (Vercel, Netlify, Hostinger, Cloudflare Pages).
+O resultado fica em `dist/`.
+
+## Publicação
+
+O site está na Vercel (projeto `oficiohospitality`), ligado a este repositório: cada `git push` para `main` gera e publica automaticamente em https://oficiohospitality.vercel.app.
 
 ## Antes de publicar: preencher `config.json`
 
@@ -40,7 +44,7 @@ Enquanto estes campos estiverem vazios, o site mostra-os destacados a amarelo e 
 | `bookingUrl` | Ligação da agenda para marcar chamadas (Calendly, Cal.com, Google Calendar) |
 | `formEndpoint` | Endereço do serviço que recebe o formulário (ex.: Formspree). Se ficar vazio, o formulário abre o email do visitante com a mensagem preenchida. |
 | `company.legalName`, `nif`, `address` | Dados da empresa para a política de privacidade |
-| `siteUrl` | Domínio final (usado em SEO e partilhas) |
+| `siteUrl` | Endereço do site, usado em SEO e partilhas. Está em `https://oficiohospitality.vercel.app`; mudar para o domínio final quando estiver registado e ligado na Vercel. |
 
 ## Outros comandos
 
