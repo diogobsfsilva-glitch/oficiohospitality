@@ -52,6 +52,11 @@ function ph(value, key, t) {
 const whatsappHref = (t) => config.whatsapp
   ? `https://wa.me/${config.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t.contact.whatsappMessage)}`
   : '#';
+// Número de WhatsApp legível: usa o telefone se for o mesmo número, senão +indicativo.
+const whatsappDisplay = () => {
+  const wa = config.whatsapp.replace(/\D/g, '');
+  return config.phone && config.phone.replace(/\D/g, '') === wa ? config.phone : `+${wa}`;
+};
 const bookHref = (from, lang) => config.bookingUrl || href(from, PAGES.contact[lang], 'formulario');
 const isExternal = (url) => /^https?:/.test(url);
 const extAttrs = (url) => (isExternal(url) ? ' target="_blank" rel="noopener"' : '');
@@ -419,7 +424,7 @@ function contactBody(lang) {
   <div class="wrap contact-grid">
     <ul class="channels">
       ${channel('book', 'calendar-blank', config.bookingUrl || '#formulario', config.bookingUrl ? esc(new URL(config.bookingUrl).host) : ph('', 'bookingUrl', t))}
-      ${channel('whatsapp', 'whatsapp-logo', wa, config.whatsapp ? esc(config.whatsapp) : ph('', 'whatsapp', t))}
+      ${channel('whatsapp', 'whatsapp-logo', wa, config.whatsapp ? esc(whatsappDisplay()) : ph('', 'whatsapp', t))}
       ${channel('email', 'envelope-simple', mail, ph(config.email, 'email', t))}
     </ul>
 
