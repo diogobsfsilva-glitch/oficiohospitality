@@ -41,7 +41,7 @@ export const content = {
 
     finalCta: {
       title: 'Tem um projeto em mãos?',
-      text: 'Uma primeira conversa, sem compromisso, para perceber o ponto de partida e o que faz sentido fazer.',
+      text: 'Uma primeira conversa, sem compromisso. Costuma chegar para perceber onde está o problema e se faz sentido trabalharmos juntos.',
       or: 'Também pode',
       whatsapp: 'falar por WhatsApp',
       orWord: 'ou',
@@ -51,10 +51,10 @@ export const content = {
     /* ---------------------------- HOME ------------------------------ */
     home: {
       title: 'Ofício Hospitality | Consultoria em hotelaria e restauração',
-      description: 'Consultoria em hotelaria e restauração conduzida por Diogo Fonseca e Silva: pré-abertura de hotéis, melhoria operacional, F&B, representação do proprietário, formação de liderança e aplicações de IA.',
+      description: 'Consultoria em hotelaria e restauração para proprietários e investidores. Pré-abertura de hotéis, melhoria operacional, F&B, hotelaria de luxo e aplicações de IA.',
       hero: {
         title: 'Hotéis e restaurantes mais rentáveis, do conceito à operação.',
-        text: 'Pré-abertura, rentabilidade, F&B e aplicações de IA para proprietários e investidores.',
+        text: 'Para proprietários e investidores que vão abrir um hotel, lançar um restaurante ou perceber porque é que as contas não fecham.',
         quote: 'A hospitalidade é um ofício. Faz-se todos os dias, em cada detalhe.',
         linkedin: 'Ver perfil no LinkedIn',
       },
@@ -103,9 +103,9 @@ export const content = {
       approach: {
         title: 'O que pode esperar',
         principles: [
-          { title: 'Do lado de quem investe', text: 'As recomendações respondem aos objetivos do proprietário, com clareza sobre custos e retorno.' },
-          { title: 'No terreno', text: 'Na obra, na cozinha, na receção. É lá que se percebe o que está realmente a acontecer.' },
-          { title: 'Com números', text: 'Cada proposta vem ligada ao seu efeito na conta de exploração.' },
+          { title: 'Do lado de quem investe', text: 'Cada recomendação diz quanto custa e o que se espera ganhar com ela. A decisão é sempre do proprietário.' },
+          { title: 'No terreno', text: 'Passamos tempo na obra, na cozinha e na receção, porque os relatórios raramente mostram o que está a correr mal.' },
+          { title: 'Com números', text: 'Medimos antes e depois. Se o indicador não se mexe, revemos a medida.' },
         ],
       },
       method: {
@@ -133,7 +133,7 @@ export const content = {
           id: SERVICE_IDS[0],
           title: 'Pré-abertura e abertura',
           short: 'Do estaleiro ao primeiro hóspede, sem improvisos.',
-          intro: 'Os meses antes da abertura decidem como o hotel vai funcionar nos anos seguintes: circuitos, equipamentos, equipa e procedimentos.',
+          intro: 'Os meses antes da abertura decidem como o hotel vai funcionar durante anos. Uma copa no sítio errado ou uma equipa contratada à pressa dificilmente se corrigem depois de abrir.',
           tags: ['hotels', 'restaurants'],
           problems: [
             'Obra atrasada e data de abertura em risco',
@@ -156,7 +156,7 @@ export const content = {
         {
           id: SERVICE_IDS[1],
           title: 'Diagnóstico e melhoria operacional',
-          short: 'Uma leitura independente e um plano para melhorar resultados.',
+          short: 'Onde se está a perder margem e o que corrigir primeiro.',
           intro: 'Uma análise de como o hotel ou restaurante funciona hoje, com prioridades claras e metas que se conseguem medir.',
           tags: ['hotels', 'restaurants'],
           problems: [
@@ -180,7 +180,7 @@ export const content = {
           id: SERVICE_IDS[2],
           title: 'F&B e restauração',
           short: 'Restaurantes que se recomendam e que dão lucro.',
-          intro: 'Do conceito à conta de exploração: carta, custos, sala, cozinha e eventos, para restaurantes independentes e para o F&B de hotéis.',
+          intro: 'Do conceito à conta de exploração, em restaurantes independentes e no F&B de hotéis. A carta, a sala e a cozinha contam, mas o que costuma falhar primeiro são os custos.',
           tags: ['restaurants', 'hotels'],
           problems: [
             'Custos de matérias-primas elevados e food cost descontrolado',
@@ -248,8 +248,8 @@ export const content = {
         {
           id: SERVICE_IDS[5],
           title: 'Aplicações de IA para hotelaria e restauração',
-          short: 'Ferramentas à medida que poupam horas e melhoram decisões.',
-          intro: 'Aplicações de inteligência artificial desenhadas para os processos reais do seu hotel ou restaurante, que libertam a equipa de tarefas repetitivas e dão melhor informação a quem decide.',
+          short: 'Ferramentas feitas para a sua operação, que tiram trabalho repetitivo às equipas.',
+          intro: 'Aplicações de inteligência artificial construídas a partir dos processos do seu hotel ou restaurante. O objetivo é prático: menos horas a copiar dados entre sistemas e relatórios prontos quando é preciso decidir.',
           tags: ['hotels', 'restaurants'],
           problems: [
             'Equipas a perder horas em tarefas manuais e repetitivas',
@@ -276,7 +276,7 @@ export const content = {
       "title": "Luxo | Ofício Hospitality",
       "description": "Consultoria para hotéis e restaurantes de luxo: standards LQA, expectativas do cliente de luxo, estratégia de pricing e canais de venda especializados.",
       "h1": "Hotelaria e restauração de luxo",
-      "intro": "No luxo, a distância entre bom e excelente decide o preço que o cliente aceita pagar. Ajudamos hotéis e restaurantes de luxo a cumprir os standards internacionais, a definir o preço certo e a chegar aos clientes certos.",
+      "intro": "No luxo, a distância entre bom e excelente vê-se no preço que o cliente aceita pagar. Trabalhamos com hotéis e restaurantes de luxo nos standards de serviço e no preço, e também na forma de chegar a quem procura exatamente este tipo de produto.",
       "problemsTitle": "Problemas habituais",
       "problems": [
         "Pontuação LQA ou Forbes abaixo do que a coleção ou a afiliação exige",
@@ -307,7 +307,7 @@ export const content = {
       "guest": {
         "id": "cliente",
         "title": "O que espera o cliente de luxo",
-        "intro": "O cliente de luxo não paga apenas por um quarto ou por uma refeição. Paga por se sentir conhecido e bem cuidado.",
+        "intro": "Num hotel de luxo, a cama é quase a mesma de um bom quatro estrelas. O cliente paga a diferença em atenção: ser tratado pelo nome, não ter de pedir duas vezes, ninguém se esquecer do que pediu na última visita.",
         "items": [
           {
             "t": "Reconhecimento",
@@ -319,7 +319,7 @@ export const content = {
           },
           {
             "t": "Personalização",
-            "d": "Uma estadia pensada para si, não um pacote igual para todos."
+            "d": "A almofada que pediu da última vez já está no quarto. A mesa é a do costume."
           },
           {
             "t": "Discrição",
@@ -346,7 +346,7 @@ export const content = {
       "pricing": {
         "id": "pricing",
         "title": "Estratégia de pricing",
-        "intro": "No luxo, o preço faz parte da marca. Baixar o preço para encher o hotel costuma custar mais do que rende.",
+        "intro": "No luxo, o preço faz parte da marca. Um desconto para encher uma semana fraca ensina o cliente a esperar pelo próximo, e recuperar o preço demora muito mais do que baixá-lo.",
         "items": [
           "Preço definido pelo valor percebido e pelo posicionamento, não só pela concorrência",
           "Integridade e paridade de preços em todos os canais",
@@ -361,7 +361,7 @@ export const content = {
       "channels": {
         "id": "canais",
         "title": "Canais de venda especializados",
-        "intro": "O cliente de luxo reserva muitas vezes através de quem confia. Estar nos canais certos vale mais do que estar em todos.",
+        "intro": "Muitos destes clientes reservam através de um agente ou de um programa em que já confiam. É por aí que convém começar, antes de abrir mais canais.",
         "groups": [
           {
             "t": "Consórcios de agências de luxo",
@@ -455,7 +455,7 @@ export const content = {
     /* -------------------------- CONTACTO ---------------------------- */
     contact: {
       title: 'Contacto | Ofício Hospitality',
-      description: 'Marque uma conversa de 30 minutos, fale por WhatsApp ou envie uma mensagem sobre o seu projeto de hotel ou restaurante.',
+      description: 'Fale connosco por telefone, WhatsApp ou email sobre o seu projeto de hotel ou restaurante.',
       h1: 'Vamos falar do seu projeto',
       intro: 'Escolha a forma que lhe for mais prática. Respondemos pessoalmente a cada pedido.',
       channels: {
@@ -537,7 +537,7 @@ export const content = {
 
     finalCta: {
       title: 'Working on a project?',
-      text: 'A first conversation, with no commitment, to understand where you stand and what is worth doing.',
+      text: 'A first conversation, with no commitment. It is usually enough to see where the problem lies and whether it makes sense to work together.',
       or: 'You can also',
       whatsapp: 'message on WhatsApp',
       orWord: 'or',
@@ -546,10 +546,10 @@ export const content = {
 
     home: {
       title: 'Ofício Hospitality | Hotel and restaurant advisory',
-      description: 'Hotel and restaurant advisory led by Diogo Fonseca e Silva: hotel pre-opening, operational improvement, F&B, owner representation, leadership development and AI applications.',
+      description: 'Hotel and restaurant advisory for owners and investors. Hotel pre-opening, operational improvement, F&B, luxury hospitality and AI applications.',
       hero: {
         title: 'More profitable hotels and restaurants, from concept to operation.',
-        text: 'Pre-opening, profitability, F&B and AI applications for owners and investors.',
+        text: 'For owners and investors who are opening a hotel, launching a restaurant or trying to work out why the numbers don\'t add up.',
         quote: 'Hospitality is a craft, practised every day, in every detail.',
         linkedin: 'View LinkedIn profile',
       },
@@ -598,9 +598,9 @@ export const content = {
       approach: {
         title: 'What you can expect',
         principles: [
-          { title: 'On the investor’s side', text: 'Recommendations serve the owner’s goals, with clarity on cost and return.' },
-          { title: 'On site', text: 'On the building site, in the kitchen, at the front desk. That is where you see what is really happening.' },
-          { title: 'In numbers', text: 'Every proposal is tied to its effect on the P&L.' },
+          { title: 'On the investor’s side', text: 'Every recommendation states what it costs and what it is expected to return. The decision is always the owner\'s.' },
+          { title: 'On site', text: 'We spend time on the building site, in the kitchen and at the front desk, because reports rarely show what is going wrong.' },
+          { title: 'In numbers', text: 'We measure before and after. If the indicator doesn\'t move, we revisit the measure.' },
         ],
       },
       method: {
@@ -627,7 +627,7 @@ export const content = {
           id: SERVICE_IDS[0],
           title: 'Pre-opening and opening',
           short: 'From building site to first guest, without improvising.',
-          intro: 'The months before opening decide how a hotel will run for years: flows, equipment, team and procedures.',
+          intro: 'The months before opening decide how a hotel will run for years. A pantry in the wrong place or a team hired in a rush is hard to fix after opening.',
           tags: ['hotels', 'restaurants'],
           problems: [
             'Construction running late and the opening date at risk',
@@ -650,7 +650,7 @@ export const content = {
         {
           id: SERVICE_IDS[1],
           title: 'Operational review and improvement',
-          short: 'An independent view and a plan to improve results.',
+          short: 'Where margin is being lost, and what to fix first.',
           intro: 'An analysis of how your hotel or restaurant runs today, with clear priorities and measurable targets.',
           tags: ['hotels', 'restaurants'],
           problems: [
@@ -674,7 +674,7 @@ export const content = {
           id: SERVICE_IDS[2],
           title: 'F&B and restaurants',
           short: 'Restaurants people recommend, and that make money.',
-          intro: 'From concept to P&L: menu, costs, front of house, kitchen and events, for independent restaurants and hotel F&B.',
+          intro: 'From concept to P&L, in independent restaurants and hotel F&B. The menu, the dining room and the kitchen all matter, but what usually fails first is cost.',
           tags: ['restaurants', 'hotels'],
           problems: [
             'High raw material costs and food cost out of control',
@@ -742,8 +742,8 @@ export const content = {
         {
           id: SERVICE_IDS[5],
           title: 'AI applications for hotels and restaurants',
-          short: 'Tailored tools that save hours and sharpen decisions.',
-          intro: 'Artificial intelligence applications built around how your hotel or restaurant actually runs, freeing your team from repetitive tasks and giving decision-makers better information.',
+          short: 'Tools built for your operation, taking repetitive work off your teams.',
+          intro: 'Artificial intelligence applications built around the processes of your hotel or restaurant. The aim is practical: fewer hours copying data between systems, and reports ready when a decision is needed.',
           tags: ['hotels', 'restaurants'],
           problems: [
             'Teams losing hours to manual, repetitive tasks',
@@ -769,7 +769,7 @@ export const content = {
       "title": "Luxury | Ofício Hospitality",
       "description": "Advisory for luxury hotels and restaurants: LQA standards, what luxury guests expect, pricing strategy and specialised sales channels.",
       "h1": "Luxury hotels and restaurants",
-      "intro": "In luxury, the gap between good and excellent decides the price a guest will pay. We help luxury hotels and restaurants meet international standards, set the right price and reach the right guests.",
+      "intro": "In luxury, the gap between good and excellent shows in the price a guest will pay. We work with luxury hotels and restaurants on service standards and pricing, and on reaching the people looking for exactly this kind of product.",
       "problemsTitle": "Common problems",
       "problems": [
         "LQA or Forbes scores below what the collection or affiliation requires",
@@ -800,7 +800,7 @@ export const content = {
       "guest": {
         "id": "cliente",
         "title": "What luxury guests expect",
-        "intro": "Luxury guests do not pay only for a room or a meal. They pay to feel known and well cared for.",
+        "intro": "In a luxury hotel, the bed is almost the same as in a good four-star. Guests pay the difference in attention: being called by name, never having to ask twice, nobody forgetting what they asked for last time.",
         "items": [
           {
             "t": "Recognition",
@@ -812,7 +812,7 @@ export const content = {
           },
           {
             "t": "Personalisation",
-            "d": "A stay designed for them, not the same package for everyone."
+            "d": "The pillow they asked for last time is already in the room. The table is their usual one."
           },
           {
             "t": "Discretion",
@@ -839,7 +839,7 @@ export const content = {
       "pricing": {
         "id": "pricing",
         "title": "Pricing strategy",
-        "intro": "In luxury, price is part of the brand. Dropping rates to fill the hotel usually costs more than it brings in.",
+        "intro": "In luxury, price is part of the brand. A discount to fill a slow week teaches guests to wait for the next one, and recovering the rate takes far longer than dropping it.",
         "items": [
           "Prices set by perceived value and positioning, not only by the competition",
           "Rate integrity and parity across all channels",
@@ -854,7 +854,7 @@ export const content = {
       "channels": {
         "id": "canais",
         "title": "Specialised sales channels",
-        "intro": "Luxury guests often book through someone they trust. Being in the right channels matters more than being in all of them.",
+        "intro": "Many of these guests book through an advisor or a programme they already trust. That is where to start, before opening more channels.",
         "groups": [
           {
             "t": "Luxury travel consortia",
@@ -947,7 +947,7 @@ export const content = {
 
     contact: {
       title: 'Contact | Ofício Hospitality',
-      description: 'Book a 30-minute call, message on WhatsApp or send a note about your hotel or restaurant project.',
+      description: 'Talk to us by phone, WhatsApp or email about your hotel or restaurant project.',
       h1: 'Let’s talk about your project',
       intro: 'Use whichever is easiest for you. We reply to every enquiry personally.',
       channels: {
