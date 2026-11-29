@@ -425,15 +425,6 @@ function aboutBody(lang) {
       </div>
     </div>
   </div>
-</section>
-
-<section class="section about-facts" aria-labelledby="about-facts-title">
-  <div class="wrap">
-    <h2 id="about-facts-title" class="reveal">${esc(A.factsTitle)}</h2>
-    <dl class="facts">
-      ${A.facts.map((f) => `<div class="fact reveal"><dt>${esc(f.n)}</dt><dd>${esc(f.t)}</dd></div>`).join('')}
-    </dl>
-  </div>
 </section>`;
 }
 

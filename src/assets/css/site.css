@@ -360,11 +360,6 @@ h3 { font-size: 1.3rem; line-height: 1.3; }
 .about-contacts .icon { color: var(--accent); }
 .about-bio { margin-top: 2.25rem; max-width: 62ch; }
 .about-bio p:first-child { font-size: clamp(1.4rem, 2vw, 1.65rem); line-height: 1.45; font-weight: 400; }
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(24px, 3vw, 40px) 0 0; border-top: 1px solid var(--rule); }
-.fact { padding: 22px 24px 0 0; }
-.fact + .fact { padding-left: 24px; border-left: 1px solid var(--line); }
-.fact dt { font-size: clamp(2.6rem, 4.5vw, 3.6rem); line-height: 1; color: var(--accent); }
-.fact dd { margin: .6rem 0 0; font: 400 0.9rem/1.5 var(--sans); color: var(--muted); }
 
 /* ---------------------------- reveal motion ------------------------ */
 @media (prefers-reduced-motion: no-preference) {
