@@ -28,20 +28,10 @@ export const PHOTOS = {
     alt: { pt: 'Portátil com uma folha de cálculo numa secretária', en: 'Laptop showing a spreadsheet on a desk' },
     source: 'Unsplash', url: 'https://unsplash.com/photos/hand-operating-laptop-displaying-data-spreadsheet-on-a-desk-qLf_ML_Rfq8',
   },
-  cozinha: {
-    ratio: [4, 3], widths: [800, 1400],
-    alt: { pt: 'Molho a ser servido sobre um prato de restaurante', en: 'Sauce being poured over a restaurant dish' },
-    source: 'Unsplash', url: 'https://unsplash.com/photos/elegant-dining-hand-pouring-sauce-onto-a-gourmet-meal-ce8z4KPGRf8',
-  },
   reuniao: {
     ratio: [4, 3], widths: [800, 1400],
     alt: { pt: 'Sala de reuniões com mesa e paredes revestidas a madeira', en: 'Meeting room with a table and wood-panelled walls' },
     source: 'Unsplash', url: 'https://images.unsplash.com/photo-1764810815228-b7f9432eec5c',
-  },
-  'mesa-detalhe': {
-    ratio: [4, 3], widths: [800, 1400],
-    alt: { pt: 'Mãos a colocar talheres numa mesa posta', en: 'Hands placing cutlery on a set table' },
-    source: 'Pexels', url: 'https://www.pexels.com/photo/hands-putting-cutlery-on-table-14989536/',
   },
   'rececao-tablet': {
     ratio: [4, 3], widths: [800, 1400],
@@ -58,14 +48,33 @@ export const PHOTOS = {
     alt: { pt: 'Vinho tinto a ser servido num copo', en: 'Red wine being poured into a glass' },
     source: 'Pexels', url: 'https://www.pexels.com/photo/crop-man-pouring-red-wine-in-glass-in-restaurant-3756623/',
   },
+  empregado: {
+    ratio: [4, 5], widths: [700, 1057],
+    alt: { pt: 'Empregado de mesa a colocar copos numa mesa posta', en: 'Waiter placing glasses on a set table' },
+    source: 'Imagens do cliente (direitos próprios)', url: '',
+  },
+  carta: {
+    ratio: [4, 5], widths: [700, 1038],
+    alt: { pt: 'Cartas de restaurante em pranchetas sobre uma mesa', en: 'Restaurant menus on clipboards on a table' },
+    source: 'Imagens do cliente (direitos próprios)', url: '',
+  },
+  'equipa-quarto': { ratio: [4, 5], widths: [240], alt: { pt: 'Governanta a preparar a cama de um quarto', en: 'Housekeeper preparing a bed' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
+  'equipa-room-service': { ratio: [4, 5], widths: [240], alt: { pt: 'Empregado com um carrinho de serviço de quartos', en: 'Waiter with a room service trolley' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
+  'equipa-bar': { ratio: [4, 5], widths: [240], alt: { pt: 'Bartender a servir um cocktail', en: 'Bartender pouring a cocktail' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
+  'equipa-cafe': { ratio: [4, 5], widths: [240], alt: { pt: 'Empregado a servir um café num lounge', en: 'Waiter serving coffee in a lounge' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
+  'equipa-cozinha': { ratio: [4, 5], widths: [240], alt: { pt: 'Chefe a empratar', en: 'Chef plating a dish' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
+  'equipa-governanta': { ratio: [4, 5], widths: [240], alt: { pt: 'Governanta a arrumar um quarto com vista', en: 'Housekeeper tidying a room with a view' }, source: 'Imagens do cliente (direitos próprios)', url: '' },
 };
+
+// Galeria «Onde o serviço acontece» na página inicial.
+export const GALLERY = ['equipa-quarto', 'equipa-room-service', 'equipa-bar', 'equipa-cafe', 'equipa-cozinha', 'equipa-governanta'];
 
 // Fotografia de cada área de serviço (pelo id do serviço).
 export const SERVICE_PHOTOS = {
   'pre-abertura': 'obra',
   operacao: 'analise',
-  restauracao: 'cozinha',
+  restauracao: 'carta',
   proprietario: 'reuniao',
-  lideranca: 'mesa-detalhe',
+  lideranca: 'empregado',
   'inteligencia-artificial': 'rececao-tablet',
 };

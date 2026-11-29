@@ -62,7 +62,7 @@ Os SVG têm o texto convertido em contornos, por isso não dependem das fontes i
 
 ## Fotografias
 
-As fotografias estão em `src/assets/img/photos/`, em WebP e em dois tamanhos cada. São todas gratuitas para uso comercial, com as licenças da Unsplash e da Pexels, e não obrigam a citar o autor. A origem de cada uma, o texto alternativo (PT/EN) e o sítio onde aparece estão em `src/images.mjs`.
+As fotografias estão em `src/assets/img/photos/`, em WebP e em dois tamanhos cada. As do banco de imagens são gratuitas para uso comercial (licenças Unsplash e Pexels) e não obrigam a citar o autor. As restantes (empregado, carta e galeria «Onde o serviço acontece») foram fornecidas pelo cliente, que declarou ter direitos sobre elas; na do empregado foi retirado o bordado com o nome de outro estabelecimento. A origem de cada uma, o texto alternativo (PT/EN) e o sítio onde aparece estão em `src/images.mjs`.
 
 Para trocar uma fotografia, substitua os dois ficheiros com o mesmo nome e a mesma proporção, e atualize o texto alternativo em `src/images.mjs`.
 

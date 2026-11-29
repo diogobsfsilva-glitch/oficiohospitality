@@ -87,6 +87,7 @@ export const content = {
           anchor: 'restauracao',
         },
       },
+      gallery: 'Onde o serviço acontece',
       servicesTitle: 'Seis áreas de trabalho',
       servicesText: 'Cada projeto começa num destes pontos. Muitos acabam por cruzar mais do que um.',
       luxury: {
@@ -582,6 +583,7 @@ export const content = {
           anchor: 'restauracao',
         },
       },
+      gallery: 'Where service happens',
       servicesTitle: 'Six areas of work',
       servicesText: 'Every project starts at one of these points. Many end up crossing more than one.',
       luxury: {

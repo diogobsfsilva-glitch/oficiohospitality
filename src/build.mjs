@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { content, PAGES } from './content.mjs';
-import { PHOTOS, SERVICE_PHOTOS } from './images.mjs';
+import { PHOTOS, SERVICE_PHOTOS, GALLERY } from './images.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PREVIEW = process.argv.includes('--preview');
@@ -325,6 +325,15 @@ function homeBody(lang) {
     <div class="principles">
       ${h.approach.principles.map((p) => `<div class="principle reveal"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}
     </div>
+  </div>
+</section>
+
+<section class="section gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <h2 id="gallery-title" class="reveal">${esc(h.gallery)}</h2>
+    <ul class="gallery-grid">
+      ${GALLERY.map((k) => `<li class="reveal">${photo(path, k, lang, { sizes: '(max-width: 560px) 50vw, (max-width: 860px) 33vw, 190px' })}</li>`).join('')}
+    </ul>
   </div>
 </section>
 
