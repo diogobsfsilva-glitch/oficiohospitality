@@ -100,6 +100,7 @@ function header(lang, key, path) {
     <nav class="nav" id="nav" aria-label="${lang === 'pt' ? 'Principal' : 'Main'}">
       ${link('home', t.nav.home)}
       ${link('services', t.nav.services)}
+      ${link('about', t.nav.about)}
       ${link('contact', t.nav.contact)}
       <a class="lang" href="${href(path, PAGES[key][other])}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" aria-label="${esc(t.otherLangName)}">${t.otherLangLabel}</a>
       <a class="btn btn-primary btn-sm nav-cta" href="${contactUrl}">${esc(t.cta.contact)}</a>
@@ -143,6 +144,7 @@ function footer(lang, path) {
       <ul class="footer-list">
         <li><a href="${href(path, PAGES.home[lang])}">${esc(t.nav.home)}</a></li>
         <li><a href="${href(path, PAGES.services[lang])}">${esc(t.nav.services)}</a></li>
+        <li><a href="${href(path, PAGES.about[lang])}">${esc(t.nav.about)}</a></li>
         <li><a href="${href(path, PAGES.contact[lang])}">${esc(t.nav.contact)}</a></li>
       </ul>
     </div>
@@ -213,8 +215,8 @@ function page({ lang, key, title, description, body, includeFinalCta = true }) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2F1EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100E0A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${versioned(path, 'img/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${versioned(path, 'img/apple-touch-icon.png')}">
 <link rel="preload" href="${asset(path, 'fonts/cormorant-garamond-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -384,6 +386,43 @@ ${s.items.map((it) => `
     </div>
   </div>
 </section>`).join('')}`;
+}
+
+function aboutBody(lang) {
+  const A = content[lang].about;
+  const hasPhoto = Boolean(PHOTOS.diogo);
+  return (path) => `
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      ${hasPhoto
+        ? photo(path, 'diogo', lang, { sizes: '(max-width: 860px) 100vw, 480px', eager: true })
+        : `<div class="about-photo-missing"><span>${esc(A.photoMissing)}</span></div>`}
+    </div>
+    <div class="about-text">
+      <p class="about-kicker reveal">${esc(A.kicker)}</p>
+      <h1 class="reveal">${esc(A.name)}</h1>
+      <p class="about-role reveal">${esc(A.role)}</p>
+      <ul class="about-contacts reveal">
+        ${config.email ? `<li><a href="mailto:${esc(config.email)}">${icon('envelope-simple')}${esc(config.email)}</a></li>` : ''}
+        ${config.phone ? `<li><a href="tel:${esc(config.phone.replace(/\s/g, ''))}">${icon('phone')}${esc(config.phone)}</a></li>` : ''}
+        <li><a href="${esc(config.linkedin)}" target="_blank" rel="noopener">${icon('linkedin-logo')}${esc(A.linkedin)}</a></li>
+      </ul>
+      <div class="about-bio reveal">
+        ${A.bio.map((x) => `<p>${esc(x)}</p>`).join('')}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about-facts" aria-labelledby="about-facts-title">
+  <div class="wrap">
+    <h2 id="about-facts-title" class="reveal">${esc(A.factsTitle)}</h2>
+    <dl class="facts">
+      ${A.facts.map((f) => `<div class="fact reveal"><dt>${esc(f.n)}</dt><dd>${esc(f.t)}</dd></div>`).join('')}
+    </dl>
+  </div>
+</section>`;
 }
 
 function luxuryBody(lang) {
@@ -597,6 +636,7 @@ cpSync(join(ROOT, 'src/assets'), join(OUT, 'assets'), {
 const builders = {
   home: (l) => ({ title: content[l].home.title, description: content[l].home.description, body: homeBody(l) }),
   services: (l) => ({ title: content[l].services.title, description: content[l].services.description, body: servicesBody(l) }),
+  about: (l) => ({ title: content[l].about.title, description: content[l].about.description, body: aboutBody(l) }),
   luxury: (l) => ({ title: content[l].luxury.title, description: content[l].luxury.description, body: luxuryBody(l) }),
   contact: (l) => ({ title: content[l].contact.title, description: content[l].contact.description, body: contactBody(l), includeFinalCta: false }),
   privacy: (l) => ({ title: content[l].privacy.title, description: content[l].privacy.description, body: privacyBody(l), includeFinalCta: false }),

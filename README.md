@@ -54,7 +54,7 @@ Os ficheiros do logotipo estão em `brand/`:
 |---|---|
 | `oficio-logo-tinta.svg` / `.png` | Logotipo em escuro, para fundos claros (documentos, propostas, assinatura de email) |
 | `oficio-logo-branco.svg` / `.png` | Logotipo em branco, para fundos escuros ou azuis |
-| `oficio-logo-azul.svg` / `.png` | Logotipo em azul cobalto |
+| `oficio-logo-dourado.svg` / `.png` | Logotipo em dourado |
 | `oficio-icone.svg` / `.png` | Ícone quadrado (foto de perfil no LinkedIn, WhatsApp) |
 
 Os SVG têm o texto convertido em contornos, por isso não dependem das fontes instaladas. Para os regenerar:

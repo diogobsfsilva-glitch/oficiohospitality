@@ -9,7 +9,7 @@ const IMG = path.resolve(__dirname, '../src/assets/img');
 const jobs = [
   ['oficio-logo-tinta.svg', 'oficio-logo-tinta.png', 2000],
   ['oficio-logo-branco.svg', 'oficio-logo-branco.png', 2000],
-  ['oficio-logo-azul.svg', 'oficio-logo-azul.png', 2000],
+  ['oficio-logo-dourado.svg', 'oficio-logo-dourado.png', 2000],
   ['oficio-icone.svg', 'oficio-icone.png', 1024],
 ];
 

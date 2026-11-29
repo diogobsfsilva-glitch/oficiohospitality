@@ -5,6 +5,7 @@ export const PAGES = {
   home:       { pt: '',             en: 'en/' },
   services:   { pt: 'servicos/',    en: 'en/services/' },
   luxury:     { pt: 'servicos/luxo/', en: 'en/services/luxury/' },
+  about:      { pt: 'sobre/',       en: 'en/about/' },
   contact:    { pt: 'contacto/',    en: 'en/contact/' },
   privacy:    { pt: 'privacidade/', en: 'en/privacy/' },
 };
@@ -21,7 +22,7 @@ export const content = {
     otherLangName: 'English',
     skip: 'Saltar para o conteúdo',
     signature: 'por Diogo Fonseca e Silva',
-    nav: { home: 'Início', services: 'Serviços', luxury: 'Luxo', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
+    nav: { home: 'Início', services: 'Serviços', luxury: 'Luxo', about: 'Quem somos', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
     cta: {
       contact: 'Contactar',
       services: 'Ver serviços',
@@ -288,6 +289,31 @@ export const content = {
       ],
     },
 
+    /* -------------------------- QUEM SOMOS --------------------------- */
+    about: {
+      title: 'Quem somos | Ofício Hospitality',
+      description: 'Diogo Fonseca e Silva, fundador da Ofício Hospitality: direção de operações hoteleiras, aberturas de hotéis e gestão de equipas grandes.',
+      kicker: 'Muito prazer',
+      name: 'Diogo Fonseca e Silva',
+      role: 'Fundador da Ofício Hospitality',
+      photoAlt: 'Diogo Fonseca e Silva',
+      photoMissing: 'Fotografia por enviar',
+      bio: [
+        'Diogo Fonseca e Silva fundou a Ofício Hospitality para pôr ao serviço de proprietários e investidores aquilo que aprendeu a dirigir hotéis e restaurantes por dentro.',
+        'A experiência vem da direção de operações de um grupo hoteleiro português com seis hotéis, 666 quartos e 520 colaboradores, com 16 diretores e responsáveis de área a reportar-lhe diretamente. Esteve à frente da abertura de três hotéis, desde a obra e o recrutamento até as equipas estarem estáveis, nos primeiros meses.',
+        'Conhece bem a parte que não aparece nas fotografias: escalas, custos com pessoal, food cost, contas de exploração e a relação entre o operador e o proprietário. Também desenvolve aplicações de inteligência artificial para hotelaria, pensadas para tirar trabalho repetitivo às equipas.',
+        'Parte de uma ideia simples. A hospitalidade é um ofício, e faz-se com equipas bem preparadas, padrões claros e números que se percebem.',
+      ],
+      factsTitle: 'Em números',
+      facts: [
+        { n: '6', t: 'hotéis sob a sua direção de operações' },
+        { n: '666', t: 'quartos' },
+        { n: '520', t: 'colaboradores' },
+        { n: '3', t: 'aberturas de hotéis' },
+      ],
+      linkedin: 'Ver perfil no LinkedIn',
+    },
+
     /* ---------------------------- LUXO ------------------------------ */
     luxury: {
       "title": "Luxo | Ofício Hospitality",
@@ -534,7 +560,7 @@ export const content = {
     otherLangName: 'Português',
     skip: 'Skip to content',
     signature: 'by Diogo Fonseca e Silva',
-    nav: { home: 'Home', services: 'Services', luxury: 'Luxury', contact: 'Contact', menu: 'Menu', close: 'Close' },
+    nav: { home: 'Home', services: 'Services', luxury: 'Luxury', about: 'About us', contact: 'Contact', menu: 'Menu', close: 'Close' },
     cta: {
       contact: 'Get in touch',
       services: 'View services',
@@ -797,6 +823,30 @@ export const content = {
           more: 'See the luxury area in detail',
         },
       ],
+    },
+
+    about: {
+      title: 'About us | Ofício Hospitality',
+      description: 'Diogo Fonseca e Silva, founder of Ofício Hospitality: hotel operations leadership, hotel openings and large teams.',
+      kicker: 'Nice to meet you',
+      name: 'Diogo Fonseca e Silva',
+      role: 'Founder, Ofício Hospitality',
+      photoAlt: 'Diogo Fonseca e Silva',
+      photoMissing: 'Photo to come',
+      bio: [
+        'Diogo Fonseca e Silva founded Ofício Hospitality to put what he learned running hotels and restaurants from the inside at the service of owners and investors.',
+        'His experience comes from leading operations at a Portuguese hotel group with six hotels, 666 rooms and 520 employees, with 16 directors and department heads reporting directly to him. He led the opening of three hotels, from construction and recruitment until the teams had settled in during the first months.',
+        'He knows the side that never shows in the photographs: rotas, payroll costs, food cost, P&Ls and the relationship between operator and owner. He also builds artificial intelligence applications for hospitality, designed to take repetitive work off teams.',
+        'He starts from a simple idea. Hospitality is a craft, built on well-prepared teams, clear standards and numbers that make sense.',
+      ],
+      factsTitle: 'In numbers',
+      facts: [
+        { n: '6', t: 'hotels under his operational leadership' },
+        { n: '666', t: 'rooms' },
+        { n: '520', t: 'employees' },
+        { n: '3', t: 'hotel openings' },
+      ],
+      linkedin: 'View LinkedIn profile',
     },
 
     luxury: {

@@ -2,7 +2,7 @@
 
 «Ofício» em Cormorant Garamond 600, com «HOSPITALITY» em Instrument Sans 600 espaçado por baixo.
 Saída:
-  brand/oficio-logo-{tinta,branco,azul}.svg   logotipo completo
+  brand/oficio-logo-{tinta,branco,dourado}.svg   logotipo completo
   brand/oficio-icone.svg                      ícone (O branco sobre quadrado escuro)
   src/assets/img/favicon.svg                  ícone do separador do browser
 
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / 'src/assets/fonts'
 BRAND = ROOT / 'brand'
 
-INK, WHITE, COBALT = '#15171C', '#F5F4EF', '#1E3E9E'
+INK, WHITE, GOLD = '#15171C', '#F5F4EF', '#7E5F1E'
 
 SERIF_SIZE = 56          # «Ofício»
 CAPS_SIZE = 12           # «HOSPITALITY»
@@ -93,7 +93,7 @@ def build_logo():
     vb = f'{x0:.2f} {y0:.2f} {x1 - x0:.2f} {y1 - y0:.2f}'
 
     BRAND.mkdir(exist_ok=True)
-    for name, color in (('tinta', INK), ('branco', WHITE), ('azul', COBALT)):
+    for name, color in (('tinta', INK), ('branco', WHITE), ('dourado', GOLD)):
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" '
                f'width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" role="img" aria-label="Ofício Hospitality">'
                f'<title>Ofício Hospitality</title>'
