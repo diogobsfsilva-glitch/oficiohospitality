@@ -76,7 +76,6 @@ function header(lang, key, path) {
     </a>
     <nav class="nav" id="nav" aria-label="${lang === 'pt' ? 'Principal' : 'Main'}">
       ${link('services', t.nav.services)}
-      ${link('experience', t.nav.experience)}
       ${link('contact', t.nav.contact)}
       <a class="lang" href="${href(path, PAGES[key][other])}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" aria-label="${esc(t.otherLangName)}">${t.otherLangLabel}</a>
       <a class="btn btn-primary btn-sm nav-cta" href="${contactUrl}">${esc(t.cta.contact)}</a>
@@ -119,7 +118,6 @@ function footer(lang, path) {
       <h2 class="footer-h">${esc(t.footer.pages)}</h2>
       <ul class="footer-list">
         <li><a href="${href(path, PAGES.services[lang])}">${esc(t.nav.services)}</a></li>
-        <li><a href="${href(path, PAGES.experience[lang])}">${esc(t.nav.experience)}</a></li>
         <li><a href="${href(path, PAGES.contact[lang])}">${esc(t.nav.contact)}</a></li>
       </ul>
     </div>
@@ -239,17 +237,13 @@ function homeBody(lang) {
         <a class="btn btn-ghost" href="${svcHref()}">${esc(t.cta.services)}</a>
       </div>
     </div>
-    <aside class="hero-panel" aria-label="${esc(h.hero.panelFigure + ' ' + h.hero.panelLabel)}">
-      <p class="hero-figure">${esc(h.hero.panelFigure)}</p>
-      <p class="hero-figure-label">${esc(h.hero.panelLabel)}</p>
-      <ul class="hero-panel-list">${h.hero.panelList.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+    <aside class="hero-panel">
+      <blockquote class="hero-quote">
+        <p>“${esc(h.hero.quote)}”</p>
+        <footer>${esc(config.person)}</footer>
+      </blockquote>
+      <a class="hero-panel-link" href="${esc(config.linkedin)}" target="_blank" rel="noopener">${icon('linkedin-logo')}${esc(h.hero.linkedin)}${icon('arrow-up-right')}</a>
     </aside>
-  </div>
-</section>
-
-<section class="figures" aria-label="${lang === 'pt' ? 'Experiência em números' : 'Experience in numbers'}">
-  <div class="wrap figures-grid">
-    ${h.figures.map((f) => `<div class="figure reveal"><p class="figure-n">${esc(f.n)}</p><p class="figure-l">${esc(f.label)}</p></div>`).join('')}
   </div>
 </section>
 
@@ -283,12 +277,9 @@ function homeBody(lang) {
   </div>
 </section>
 
-<section class="section approach" aria-label="${lang === 'pt' ? 'Abordagem' : 'Approach'}">
+<section class="section approach" aria-labelledby="approach-title">
   <div class="wrap approach-grid">
-    <blockquote class="approach-quote reveal">
-      <p>“${esc(h.approach.quote)}”</p>
-      <footer>${esc(config.person)}</footer>
-    </blockquote>
+    <h2 id="approach-title" class="approach-title reveal">${esc(h.approach.title)}</h2>
     <div class="principles">
       ${h.approach.principles.map((p) => `<div class="principle reveal"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}
     </div>
@@ -303,16 +294,7 @@ function homeBody(lang) {
     </ol>
   </div>
 </section>
-
-<section class="section career" aria-labelledby="career-title">
-  <div class="wrap">
-    <h2 id="career-title" class="reveal">${esc(h.career.title)}</h2>
-    <ul class="career-grid">
-      ${h.career.items.map((c) => `<li class="reveal"><p class="career-name">${esc(c.name)}</p><p class="career-role">${esc(c.role)}</p><p class="career-years">${esc(c.years)}</p></li>`).join('')}
-    </ul>
-    <a class="link-arrow reveal" href="${href(path, PAGES.experience[lang])}">${esc(t.cta.experience)}${icon('arrow-right')}</a>
-  </div>
-</section>`;
+`;
   };
 }
 
@@ -347,54 +329,8 @@ ${s.items.map((it) => `
         <ul>${it.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
       </div>
     </div>
-    <div class="basis reveal">
-      <h3>${esc(s.basis)}</h3>
-      <p>${esc(it.basis)}</p>
-    </div>
   </div>
 </section>`).join('')}`;
-}
-
-function experienceBody(lang) {
-  const e = content[lang].experience;
-  return () => `
-<section class="page-head">
-  <div class="wrap">
-    <h1>${esc(e.h1)}</h1>
-    <p class="lead">${esc(e.intro)}</p>
-  </div>
-</section>
-<section class="section timeline-section" aria-labelledby="tl-title">
-  <div class="wrap">
-    <h2 id="tl-title" class="sr-only">${esc(e.timelineTitle)}</h2>
-    <ol class="timeline">
-      ${e.timeline.map((r) => `
-      <li class="tl-item reveal">
-        <p class="tl-years">${esc(r.years)}</p>
-        <div class="tl-body">
-          <h3>${esc(r.org)}</h3>
-          <p class="tl-role">${esc(r.role)}<span>${esc(r.place)}</span>${r.affiliation ? `<span>${esc(r.affiliation)}</span>` : ''}</p>
-          <p>${esc(r.text)}</p>
-          ${r.highlights.length ? `<ul class="tl-highlights">${r.highlights.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-        </div>
-      </li>`).join('')}
-    </ol>
-  </div>
-</section>
-<section class="section edu" aria-labelledby="edu-title">
-  <div class="wrap edu-grid">
-    <div class="reveal">
-      <h2 id="edu-title">${esc(e.educationTitle)}</h2>
-      <ul class="edu-list">
-        ${e.education.map((x) => `<li><span class="edu-years">${esc(x.years)}</span><span class="edu-title">${esc(x.title)}</span><span class="edu-org">${esc(x.org)}</span></li>`).join('')}
-      </ul>
-    </div>
-    <div class="reveal">
-      <h2>${esc(e.languagesTitle)}</h2>
-      <p class="edu-lang">${esc(e.languages)}</p>
-    </div>
-  </div>
-</section>`;
 }
 
 function contactBody(lang) {
@@ -522,7 +458,6 @@ cpSync(join(ROOT, 'src/assets'), join(OUT, 'assets'), {
 const builders = {
   home: (l) => ({ title: content[l].home.title, description: content[l].home.description, body: homeBody(l) }),
   services: (l) => ({ title: content[l].services.title, description: content[l].services.description, body: servicesBody(l) }),
-  experience: (l) => ({ title: content[l].experience.title, description: content[l].experience.description, body: experienceBody(l) }),
   contact: (l) => ({ title: content[l].contact.title, description: content[l].contact.description, body: contactBody(l), includeFinalCta: false }),
   privacy: (l) => ({ title: content[l].privacy.title, description: content[l].privacy.description, body: privacyBody(l), includeFinalCta: false }),
 };

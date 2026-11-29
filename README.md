@@ -9,7 +9,6 @@ Site estático em português e inglês, sem dependências: HTML, CSS e JavaScrip
 |---|---|
 | `/` | `/en/` |
 | `/servicos/` | `/en/services/` |
-| `/percurso/` | `/en/experience/` |
 | `/contacto/` | `/en/contact/` |
 | `/privacidade/` | `/en/privacy/` |
 

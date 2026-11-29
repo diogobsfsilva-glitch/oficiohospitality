@@ -4,7 +4,6 @@
 export const PAGES = {
   home:       { pt: '',             en: 'en/' },
   services:   { pt: 'servicos/',    en: 'en/services/' },
-  experience: { pt: 'percurso/',    en: 'en/experience/' },
   contact:    { pt: 'contacto/',    en: 'en/contact/' },
   privacy:    { pt: 'privacidade/', en: 'en/privacy/' },
 };
@@ -21,13 +20,12 @@ export const content = {
     otherLangName: 'English',
     skip: 'Saltar para o conteúdo',
     signature: 'por Diogo Fonseca e Silva',
-    nav: { services: 'Serviços', experience: 'Percurso', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
+    nav: { services: 'Serviços', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
     cta: {
       contact: 'Contactar',
       services: 'Ver serviços',
       whatsapp: 'WhatsApp',
       message: 'Enviar mensagem',
-      experience: 'Ver percurso completo',
       allServices: 'Ver todos os serviços',
     },
     placeholder: 'a definir',
@@ -56,16 +54,9 @@ export const content = {
       hero: {
         title: 'Hotelaria e restauração, aconselhadas por quem as opera.',
         text: 'Pré-abertura, rentabilidade, F&B e aplicações de IA para proprietários e investidores. Conduzido pessoalmente por Diogo Fonseca e Silva.',
-        panelFigure: '30+',
-        panelLabel: 'anos a dirigir hotéis de luxo e restaurantes',
-        panelList: ['The Leading Hotels of the World', 'Relais & Châteaux', 'Altis Hotels'],
+        quote: 'Boas operações são o que transforma um belo edifício numa experiência inesquecível.',
+        linkedin: 'Ver perfil no LinkedIn',
       },
-      figures: [
-        { n: '3', label: 'aberturas de hotéis lideradas' },
-        { n: '666', label: 'quartos sob direção de operações' },
-        { n: '520', label: 'colaboradores nas equipas atuais' },
-        { n: '5', label: 'restaurantes criados como proprietário' },
-      ],
       audiences: {
         title: 'Para proprietários de hotéis e de restaurantes',
         hotels: {
@@ -98,7 +89,7 @@ export const content = {
       servicesTitle: 'Seis áreas de trabalho',
       servicesText: 'Cada projeto começa num destes pontos. Muitos acabam por cruzar mais do que um.',
       approach: {
-        quote: 'Boas operações são o que transforma um belo edifício numa experiência inesquecível.',
+        title: 'O que pode esperar',
         principles: [
           { title: 'Do lado de quem investe', text: 'As recomendações respondem aos objetivos do proprietário, com clareza sobre custos e retorno.' },
           { title: 'No terreno', text: 'Na obra, na cozinha, na receção. É lá que se percebe o que está realmente a acontecer.' },
@@ -114,17 +105,6 @@ export const content = {
           { title: 'Passagem', text: 'Procedimentos, indicadores e uma equipa preparada para continuar sem mim.' },
         ],
       },
-      career: {
-        title: 'Onde ganhei esta experiência',
-        items: [
-          { name: 'Altis Hotels', role: 'Diretor de Operações', years: '2016 - hoje' },
-          { name: 'Grande Real Villa Itália', role: 'Diretor-Geral', years: '2012 - 2016' },
-          { name: 'Bela Vista Hotel & Spa', role: 'Diretor-Geral', years: '2011 - 2012' },
-          { name: "M'AR De AR Hotels", role: 'Diretor-Geral', years: '2008 - 2011' },
-          { name: 'Häagen-Dazs Portugal', role: 'Diretor-Geral', years: '2000 - 2004' },
-          { name: "Café D'Arte", role: 'Fundador, 5 restaurantes', years: '1995 - 2008' },
-        ],
-      },
     },
 
     /* -------------------------- SERVIÇOS ---------------------------- */
@@ -135,7 +115,6 @@ export const content = {
       intro: 'Seis áreas, pensadas para hotéis e restaurantes independentes. O trabalho é feito por mim, do diagnóstico à passagem à equipa.',
       problems: 'Problemas habituais',
       includes: 'O que inclui',
-      basis: 'Experiência que sustenta',
       tags: { hotels: 'Hotéis', restaurants: 'Restaurantes' },
       items: [
         {
@@ -161,7 +140,6 @@ export const content = {
             'Manuais de procedimentos e sistemas',
             'Soft opening e estabilização',
           ],
-          basis: "Aberturas do Bela Vista Hotel & Spa (Relais & Châteaux), do M'AR De AR Aqueduto e do Altis Porto Hotel.",
         },
         {
           id: SERVICE_IDS[1],
@@ -185,7 +163,6 @@ export const content = {
             'Padrões de serviço e satisfação do hóspede',
             'Plano de ação com metas e responsáveis',
           ],
-          basis: 'Receita +15% na Altis Hotels com estratégias de otimização de receita. Satisfação dos hóspedes +20% no Grande Real Villa Itália.',
         },
         {
           id: SERVICE_IDS[2],
@@ -211,7 +188,6 @@ export const content = {
             'Banquetes e eventos',
             'Controlo de custos e stocks',
           ],
-          basis: "Cinco restaurantes criados como proprietário, um deles com o Chef Luís Baena. Food cost −3% na Häagen-Dazs Portugal. Docente de controlo de custos de F&B na Escola de Hotelaria e Turismo de Lisboa.",
         },
         {
           id: SERVICE_IDS[3],
@@ -234,7 +210,6 @@ export const content = {
             'Reporting regular ao proprietário',
             'Direção interina em fases de transição',
           ],
-          basis: 'Afiliação do Bela Vista à Relais & Châteaux. Direção-geral de um hotel The Leading Hotels of the World. MBA pelo INDEG-ISCTE.',
         },
         {
           id: SERVICE_IDS[4],
@@ -257,7 +232,6 @@ export const content = {
             'Recrutamento de quadros',
             'Planos de sucessão',
           ],
-          basis: 'Liderança direta de 16 diretores e de uma organização com 520 colaboradores na Altis Hotels.',
         },
         {
           id: SERVICE_IDS[5],
@@ -281,74 +255,8 @@ export const content = {
             'Ferramentas para aprendizagem de standards de serviço',
             'Formação da equipa nas novas ferramentas',
           ],
-          basis: 'Desenvolvo aplicações com ferramentas de IA como o Claude Code e o Cursor, e conheço por dentro os processos que elas vêm simplificar: mais de 30 anos a gerir hotéis e restaurantes.',
         },
       ],
-    },
-
-    /* -------------------------- PERCURSO ---------------------------- */
-    experience: {
-      title: 'Percurso | Diogo Fonseca e Silva | Ofício Hospitality',
-      description: 'Mais de 30 anos em hotelaria de luxo e restauração: Altis Hotels, Grande Real Villa Itália, Bela Vista Hotel & Spa, M\'AR De AR Hotels e cinco restaurantes próprios.',
-      h1: 'Percurso',
-      intro: 'Comecei no controlo de F&B do Lapa Palace em 1992. Desde então dirigi hotéis de luxo, abri hotéis de raiz e criei cinco restaurantes. É essa experiência que trago para cada projeto.',
-      timelineTitle: 'Experiência profissional',
-      timeline: [
-        {
-          years: '2016 - hoje', role: 'Diretor de Operações', org: 'Altis Hotels', place: 'Lisboa e Porto',
-          text: 'Seis propriedades de luxo, 666 quartos, 520 colaboradores e 45 M€ de volume de negócios anual. Responsável por recursos humanos, comercial e marketing, revenue management, compras, F&B, e-commerce, sustentabilidade, manutenção e desenvolvimento de negócio. Liderança direta de 16 diretores.',
-          highlights: ['Abertura do Altis Porto Hotel', 'Receita +15% com estratégias de otimização de receita'],
-        },
-        {
-          years: '2017 - 2018', role: 'Docente', org: 'Escola de Hotelaria e Turismo de Lisboa', place: 'Lisboa',
-          text: 'Controlo de custos de food & beverage.',
-          highlights: [],
-        },
-        {
-          years: '2012 - 2016', role: 'Diretor-Geral', org: 'Grande Real Villa Itália Hotel & Spa', place: 'Cascais', affiliation: 'The Leading Hotels of the World',
-          text: 'Antiga residência do Rei Humberto II de Itália. 124 quartos, 2 restaurantes, 2 bares, 8 salas de reunião, spa e 2 piscinas.',
-          highlights: ['Satisfação dos hóspedes +20% com novos padrões de serviço'],
-        },
-        {
-          years: '2011 - 2012', role: 'Diretor-Geral', org: 'Bela Vista Hotel & Spa', place: 'Portimão', affiliation: 'Relais & Châteaux',
-          text: "38 quartos, restaurante com estrela Michelin e spa L'Occitane.",
-          highlights: ['Da pré-abertura à operação plena', 'Obtenção da afiliação Relais & Châteaux'],
-        },
-        {
-          years: '2008 - 2011', role: 'Diretor-Geral', org: "M'AR De AR Hotels", place: 'Évora',
-          text: "M'AR De AR Aqueduto, cinco estrelas, 64 quartos. M'AR De AR Muralhas, quatro estrelas, 91 quartos.",
-          highlights: ["Abertura do M'AR De AR Aqueduto", "Remodelação do M'AR De AR Muralhas em simultâneo"],
-        },
-        {
-          years: '2006 - 2008', role: 'Diretor de Hotel', org: 'Hotel Real Oeiras', place: 'Oeiras',
-          text: 'Hotel de negócios com 100 quartos, 6 salas de reunião, bar e restaurante.',
-          highlights: [],
-        },
-        {
-          years: '2000 - 2004', role: 'Diretor-Geral', org: 'Häagen-Dazs Shops Portugal', place: 'Portugal',
-          text: '15 lojas e 150 colaboradores.',
-          highlights: ['Food cost anual −3% com novos padrões de formação'],
-        },
-        {
-          years: '1995 - 2008', role: 'Fundador e proprietário', org: "Café D'Arte, Hotelaria e Turismo", place: 'Lisboa',
-          text: "Cinco restaurantes: Café D'Arte, Salle & Peppe, Porco Preto, Gusto e 39 Degraus, este em parceria com o Chef Luís Baena.",
-          highlights: [],
-        },
-        {
-          years: '1992 - 1993', role: 'F&B Controller', org: 'Lapa Palace', place: 'Lisboa',
-          text: 'Controlo de custos e operação de food & beverage num hotel de luxo.',
-          highlights: [],
-        },
-      ],
-      educationTitle: 'Formação',
-      education: [
-        { years: '2024 - 2025', title: 'Formação executiva', org: 'INDEG-ISCTE Executive Education' },
-        { years: '2005 - 2006', title: 'MBA', org: 'INDEG-ISCTE Executive Education' },
-        { years: '1993 - 1995', title: 'Licenciatura', org: 'Instituto Superior de Novas Profissões' },
-        { years: '1989 - 1992', title: 'Bacharelato em Hotelaria', org: 'Escola de Hotelaria e Turismo do Porto' },
-      ],
-      languagesTitle: 'Línguas',
-      languages: 'Português, inglês e francês.',
     },
 
     /* -------------------------- CONTACTO ---------------------------- */
@@ -416,13 +324,12 @@ export const content = {
     otherLangName: 'Português',
     skip: 'Skip to content',
     signature: 'by Diogo Fonseca e Silva',
-    nav: { services: 'Services', experience: 'Experience', contact: 'Contact', menu: 'Menu', close: 'Close' },
+    nav: { services: 'Services', contact: 'Contact', menu: 'Menu', close: 'Close' },
     cta: {
       contact: 'Get in touch',
       services: 'View services',
       whatsapp: 'WhatsApp',
       message: 'Send a message',
-      experience: 'See full experience',
       allServices: 'See all services',
     },
     placeholder: 'to be set',
@@ -450,16 +357,9 @@ export const content = {
       hero: {
         title: 'Hotel and restaurant advisory from someone who runs them.',
         text: 'Pre-opening, profitability, F&B and AI applications for owners and investors. Led personally by Diogo Fonseca e Silva.',
-        panelFigure: '30+',
-        panelLabel: 'years running luxury hotels and restaurants',
-        panelList: ['The Leading Hotels of the World', 'Relais & Châteaux', 'Altis Hotels'],
+        quote: 'Great operations are what turn a beautiful property into an unforgettable experience.',
+        linkedin: 'View LinkedIn profile',
       },
-      figures: [
-        { n: '3', label: 'hotel openings led' },
-        { n: '666', label: 'rooms under operational management' },
-        { n: '520', label: 'people in current teams' },
-        { n: '5', label: 'restaurants founded and owned' },
-      ],
       audiences: {
         title: 'For hotel and restaurant owners',
         hotels: {
@@ -492,7 +392,7 @@ export const content = {
       servicesTitle: 'Six areas of work',
       servicesText: 'Every project starts at one of these points. Many end up crossing more than one.',
       approach: {
-        quote: 'Great operations are what turn a beautiful property into an unforgettable experience.',
+        title: 'What you can expect',
         principles: [
           { title: 'On the investor’s side', text: 'Recommendations serve the owner’s goals, with clarity on cost and return.' },
           { title: 'On site', text: 'On the building site, in the kitchen, at the front desk. That is where you see what is really happening.' },
@@ -508,17 +408,6 @@ export const content = {
           { title: 'Handover', text: 'Procedures, KPIs and a team ready to carry on without me.' },
         ],
       },
-      career: {
-        title: 'Where this experience comes from',
-        items: [
-          { name: 'Altis Hotels', role: 'Director of Operations', years: '2016 - present' },
-          { name: 'Grande Real Villa Itália', role: 'General Manager', years: '2012 - 2016' },
-          { name: 'Bela Vista Hotel & Spa', role: 'General Manager', years: '2011 - 2012' },
-          { name: "M'AR De AR Hotels", role: 'General Manager', years: '2008 - 2011' },
-          { name: 'Häagen-Dazs Portugal', role: 'General Manager', years: '2000 - 2004' },
-          { name: "Café D'Arte", role: 'Founder, 5 restaurants', years: '1995 - 2008' },
-        ],
-      },
     },
 
     services: {
@@ -528,7 +417,6 @@ export const content = {
       intro: 'Six areas, designed for independent hotels and restaurants. I do the work myself, from the first review to the handover to your team.',
       problems: 'Common problems',
       includes: 'What it includes',
-      basis: 'Experience behind it',
       tags: { hotels: 'Hotels', restaurants: 'Restaurants' },
       items: [
         {
@@ -554,7 +442,6 @@ export const content = {
             'Standard operating procedures and systems',
             'Soft opening and stabilisation',
           ],
-          basis: "Openings of Bela Vista Hotel & Spa (Relais & Châteaux), M'AR De AR Aqueduto and Altis Porto Hotel.",
         },
         {
           id: SERVICE_IDS[1],
@@ -578,7 +465,6 @@ export const content = {
             'Service standards and guest satisfaction',
             'Action plan with targets and owners',
           ],
-          basis: 'Revenue up 15% at Altis Hotels through revenue optimisation. Guest satisfaction up 20% at Grande Real Villa Itália.',
         },
         {
           id: SERVICE_IDS[2],
@@ -604,7 +490,6 @@ export const content = {
             'Banqueting and events',
             'Cost and stock control',
           ],
-          basis: "Five restaurants founded and owned, one with Chef Luís Baena. Food cost down 3% at Häagen-Dazs Portugal. Lecturer in F&B cost control at Lisbon's hotel school (EHTL).",
         },
         {
           id: SERVICE_IDS[3],
@@ -627,7 +512,6 @@ export const content = {
             'Regular owner reporting',
             'Interim general management',
           ],
-          basis: 'Relais & Châteaux affiliation for Bela Vista. General manager of a Leading Hotels of the World property. MBA from INDEG-ISCTE.',
         },
         {
           id: SERVICE_IDS[4],
@@ -650,7 +534,6 @@ export const content = {
             'Management recruitment',
             'Succession planning',
           ],
-          basis: 'Direct leadership of 16 directors and an organisation of 520 people at Altis Hotels.',
         },
         {
           id: SERVICE_IDS[5],
@@ -674,73 +557,8 @@ export const content = {
             'Tools for learning service standards',
             'Team training on the new tools',
           ],
-          basis: 'I build applications with AI tools such as Claude Code and Cursor, and I know from the inside the processes they simplify: over 30 years running hotels and restaurants.',
         },
       ],
-    },
-
-    experience: {
-      title: 'Experience | Diogo Fonseca e Silva | Ofício Hospitality',
-      description: "Over 30 years in luxury hospitality and restaurants: Altis Hotels, Grande Real Villa Itália, Bela Vista Hotel & Spa, M'AR De AR Hotels and five restaurants of my own.",
-      h1: 'Experience',
-      intro: 'I started in F&B control at the Lapa Palace in 1992. Since then I have run luxury hotels, opened hotels from scratch and founded five restaurants. That is what I bring to every project.',
-      timelineTitle: 'Career',
-      timeline: [
-        {
-          years: '2016 - present', role: 'Director of Operations', org: 'Altis Hotels', place: 'Lisbon and Porto',
-          text: 'Six luxury properties, 666 rooms, 520 people and €45M annual turnover. Responsible for HR, sales and marketing, revenue management, procurement, F&B, e-commerce, sustainability, maintenance and business development. Direct leadership of 16 directors.',
-          highlights: ['Opening of Altis Porto Hotel', 'Revenue up 15% through revenue optimisation'],
-        },
-        {
-          years: '2017 - 2018', role: 'Lecturer', org: 'Escola de Hotelaria e Turismo de Lisboa', place: 'Lisbon',
-          text: 'Food and beverage cost control.',
-          highlights: [],
-        },
-        {
-          years: '2012 - 2016', role: 'General Manager', org: 'Grande Real Villa Itália Hotel & Spa', place: 'Cascais', affiliation: 'The Leading Hotels of the World',
-          text: 'Former residence of King Umberto II of Italy. 124 rooms, 2 restaurants, 2 bars, 8 meeting rooms, spa and 2 pools.',
-          highlights: ['Guest satisfaction up 20% with new service standards'],
-        },
-        {
-          years: '2011 - 2012', role: 'General Manager', org: 'Bela Vista Hotel & Spa', place: 'Portimão', affiliation: 'Relais & Châteaux',
-          text: "38 rooms, a Michelin-starred restaurant and a L'Occitane spa.",
-          highlights: ['From pre-opening to full operation', 'Secured Relais & Châteaux affiliation'],
-        },
-        {
-          years: '2008 - 2011', role: 'General Manager', org: "M'AR De AR Hotels", place: 'Évora',
-          text: "M'AR De AR Aqueduto, five stars, 64 rooms. M'AR De AR Muralhas, four stars, 91 rooms.",
-          highlights: ["Opening of M'AR De AR Aqueduto", "Refurbishment of M'AR De AR Muralhas at the same time"],
-        },
-        {
-          years: '2006 - 2008', role: 'Hotel Manager', org: 'Hotel Real Oeiras', place: 'Oeiras',
-          text: 'Business hotel with 100 rooms, 6 meeting rooms, a bar and a restaurant.',
-          highlights: [],
-        },
-        {
-          years: '2000 - 2004', role: 'General Manager', org: 'Häagen-Dazs Shops Portugal', place: 'Portugal',
-          text: '15 stores and 150 people.',
-          highlights: ['Annual food cost down 3% through new training standards'],
-        },
-        {
-          years: '1995 - 2008', role: 'Founder and owner', org: "Café D'Arte, Hotelaria e Turismo", place: 'Lisbon',
-          text: "Five restaurants: Café D'Arte, Salle & Peppe, Porco Preto, Gusto and 39 Degraus, the last in partnership with Chef Luís Baena.",
-          highlights: [],
-        },
-        {
-          years: '1992 - 1993', role: 'F&B Controller', org: 'Lapa Palace', place: 'Lisbon',
-          text: 'Food and beverage cost control and operations in a luxury hotel.',
-          highlights: [],
-        },
-      ],
-      educationTitle: 'Education',
-      education: [
-        { years: '2024 - 2025', title: 'Executive programme', org: 'INDEG-ISCTE Executive Education' },
-        { years: '2005 - 2006', title: 'MBA', org: 'INDEG-ISCTE Executive Education' },
-        { years: '1993 - 1995', title: 'Licentiate degree', org: 'Instituto Superior de Novas Profissões' },
-        { years: '1989 - 1992', title: "Bachelor's degree in Hospitality", org: 'Escola de Hotelaria e Turismo do Porto' },
-      ],
-      languagesTitle: 'Languages',
-      languages: 'Portuguese, English and French.',
     },
 
     contact: {
