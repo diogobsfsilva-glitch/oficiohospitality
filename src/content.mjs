@@ -62,12 +62,6 @@ export const content = {
         quote: 'A hospitalidade é um ofício. Faz-se todos os dias, em cada detalhe.',
         linkedin: 'Ver perfil no LinkedIn',
         kicker: 'Consultoria em hotelaria e restauração · Portugal',
-        facts: [
-          { n: '6 hotéis', t: 'na atual direção de operações do fundador' },
-          { n: '666 quartos', t: 'e 520 colaboradores sob a mesma direção' },
-          { n: '3 aberturas', t: 'de hotéis, da obra à equipa estável' },
-          { n: '7 áreas', t: 'de trabalho, da pré-abertura ao luxo' },
-        ],
       },
       eyebrows: { audiences: 'Para quem', services: 'Serviços', luxury: 'Luxo', approach: 'Abordagem', gallery: 'Equipas', method: 'Método' },
       audiences: {
@@ -610,12 +604,6 @@ export const content = {
         quote: 'Hospitality is a craft, practised every day, in every detail.',
         linkedin: 'View LinkedIn profile',
         kicker: 'Hotel and restaurant advisory · Portugal',
-        facts: [
-          { n: '6 hotels', t: 'under the founder\'s current operational leadership' },
-          { n: '666 rooms', t: 'and 520 employees under the same leadership' },
-          { n: '3 openings', t: 'of hotels, from construction to a settled team' },
-          { n: '7 areas', t: 'of work, from pre-opening to luxury' },
-        ],
       },
       eyebrows: { audiences: 'Who we work for', services: 'Services', luxury: 'Luxury', approach: 'Approach', gallery: 'Teams', method: 'Method' },
       audiences: {

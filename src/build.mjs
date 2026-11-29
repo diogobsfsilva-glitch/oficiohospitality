@@ -266,9 +266,6 @@ function homeBody(lang) {
       <p class="hero-kicker">${esc(h.hero.kicker)}</p>
       <p class="lead">${esc(h.hero.text)}</p>
     </div>
-    <dl class="hero-facts">
-      ${h.hero.facts.map((f) => `<div><dt>${esc(f.n)}</dt><dd>${esc(f.t)}</dd></div>`).join('')}
-    </dl>
     <div class="actions">
       <a class="btn btn-primary" href="${contactUrl}">${esc(t.cta.contact)}${icon('arrow-right')}</a>
       <a class="btn btn-ghost" href="${svcHref()}">${esc(t.cta.services)}</a>
