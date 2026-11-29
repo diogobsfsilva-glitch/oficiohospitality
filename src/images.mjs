@@ -18,20 +18,20 @@ export const PHOTOS = {
     alt: { pt: 'Planta de arquitetura com capacete de obra, maqueta de uma casa, régua e fita métrica, e uma mão a tomar notas', en: 'Architectural floor plan with a hard hat, a model house, a ruler and a tape measure, and a hand taking notes' },
     source: 'Imagens do cliente (direitos próprios)', url: '',
   },
-  analise: {
-    ratio: [4, 3], widths: [800, 1400],
-    alt: { pt: 'Portátil com uma folha de cálculo numa secretária', en: 'Laptop showing a spreadsheet on a desk' },
-    source: 'Unsplash', url: 'https://unsplash.com/photos/hand-operating-laptop-displaying-data-spreadsheet-on-a-desk-qLf_ML_Rfq8',
+  engrenagens: {
+    ratio: [5, 3], widths: [800, 976],
+    alt: { pt: 'Várias mãos a encaixar engrenagens de madeira numa mesa', en: 'Several hands fitting wooden gears together on a table' },
+    source: 'Imagens do cliente (direitos próprios), tom ajustado', url: '',
   },
   reuniao: {
     ratio: [4, 3], widths: [800, 1400],
     alt: { pt: 'Sala de reuniões com mesa e paredes revestidas a madeira', en: 'Meeting room with a table and wood-panelled walls' },
     source: 'Unsplash', url: 'https://images.unsplash.com/photo-1764810815228-b7f9432eec5c',
   },
-  'rececao-tablet': {
-    ratio: [4, 3], widths: [800, 1400],
-    alt: { pt: 'Tablet na receção de um hotel, ao lado de uma campainha', en: 'Tablet at a hotel front desk, next to a service bell' },
-    source: 'Unsplash', url: 'https://images.unsplash.com/photo-1558959357-685f9c7ace7b',
+  'ia-automacao': {
+    ratio: [17, 20], widths: [700, 1036],
+    alt: { pt: 'Pessoa ao portátil com um painel de automação de tarefas por inteligência artificial', en: 'Person at a laptop with an artificial intelligence task automation dashboard' },
+    source: 'Imagens do cliente (direitos próprios), tom ajustado', url: '',
   },
   'spa-luxo': {
     ratio: [13, 15], widths: [700, 1040],
@@ -72,10 +72,10 @@ export const GALLERY = ['equipa-quarto', 'equipa-room-service', 'equipa-bar', 'e
 // Fotografia de cada área de serviço (pelo id do serviço).
 export const SERVICE_PHOTOS = {
   'pre-abertura': 'pre-abertura-planta',
-  operacao: 'analise',
+  operacao: 'engrenagens',
   restauracao: 'carta',
   proprietario: 'reuniao',
   lideranca: 'empregado',
-  'inteligencia-artificial': 'rececao-tablet',
+  'inteligencia-artificial': 'ia-automacao',
   luxo: 'spa-luxo',
 };
