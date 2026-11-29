@@ -4,6 +4,7 @@
 export const PAGES = {
   home:       { pt: '',             en: 'en/' },
   services:   { pt: 'servicos/',    en: 'en/services/' },
+  luxury:     { pt: 'luxo/',        en: 'en/luxury/' },
   contact:    { pt: 'contacto/',    en: 'en/contact/' },
   privacy:    { pt: 'privacidade/', en: 'en/privacy/' },
 };
@@ -20,7 +21,7 @@ export const content = {
     otherLangName: 'English',
     skip: 'Saltar para o conteúdo',
     signature: 'por Diogo Fonseca e Silva',
-    nav: { home: 'Início', services: 'Serviços', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
+    nav: { home: 'Início', services: 'Serviços', luxury: 'Luxo', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
     cta: {
       contact: 'Contactar',
       services: 'Ver serviços',
@@ -88,6 +89,17 @@ export const content = {
       },
       servicesTitle: 'Seis áreas de trabalho',
       servicesText: 'Cada projeto começa num destes pontos. Muitos acabam por cruzar mais do que um.',
+      luxury: {
+        "title": "Hotelaria e restauração de luxo",
+        "text": "Uma área dedicada a hotéis e restaurantes de luxo: standards internacionais, expectativas do cliente, preço e canais de venda.",
+        "items": [
+          "Standards LQA",
+          "O que espera o cliente de luxo",
+          "Estratégia de pricing",
+          "Canais de venda especializados"
+        ],
+        "link": "Ver a área de luxo"
+      },
       approach: {
         title: 'O que pode esperar',
         principles: [
@@ -259,6 +271,187 @@ export const content = {
       ],
     },
 
+    /* ---------------------------- LUXO ------------------------------ */
+    luxury: {
+      "title": "Luxo | Ofício Hospitality",
+      "description": "Consultoria para hotéis e restaurantes de luxo: standards LQA, expectativas do cliente de luxo, estratégia de pricing e canais de venda especializados.",
+      "h1": "Hotelaria e restauração de luxo",
+      "intro": "No luxo, a distância entre bom e excelente decide o preço que o cliente aceita pagar. Ajudamos hotéis e restaurantes de luxo a cumprir os standards internacionais, a definir o preço certo e a chegar aos clientes certos.",
+      "problemsTitle": "Problemas habituais",
+      "problems": [
+        "Pontuação LQA ou Forbes abaixo do que a coleção ou a afiliação exige",
+        "Serviço tecnicamente correto, mas sem ligação ao hóspede",
+        "Clientes repetentes que não são reconhecidos",
+        "Preço abaixo do valor do produto, ou descontos que desvalorizam a marca",
+        "Dependência das OTA e pouca presença nas agências de luxo",
+        "Equipas sem formação específica para o cliente de luxo"
+      ],
+      "lqa": {
+        "id": "lqa",
+        "title": "Standards LQA",
+        "text": [
+          "A LQA (Leading Quality Assurance) é a empresa independente que audita hotéis, restaurantes e spas de luxo em todo o mundo, e cujos resultados são exigidos por várias coleções de luxo.",
+          "Os auditores ficam alojados de forma anónima e avaliam mais de 1.000 standards, da reserva à saída: eficiência, limpeza, estado do produto, bem-estar e sustentabilidade. Avaliam também a inteligência emocional das equipas, ou seja, se o hóspede se sentiu reconhecido, ouvido e bem tratado."
+        ],
+        "howTitle": "Como ajudamos",
+        "how": [
+          "Diagnóstico face aos standards, antes da auditoria",
+          "Manuais de standards para cada departamento",
+          "Formação das equipas, incluindo inteligência emocional",
+          "Auditorias internas e cliente mistério",
+          "Plano de ação depois de cada auditoria",
+          "Acompanhamento da pontuação até ao objetivo"
+        ],
+        "note": "Preparamos também hotéis para os standards da Forbes Travel Guide."
+      },
+      "guest": {
+        "id": "cliente",
+        "title": "O que espera o cliente de luxo",
+        "intro": "O cliente de luxo não paga apenas por um quarto ou por uma refeição. Paga por se sentir conhecido e bem cuidado.",
+        "items": [
+          {
+            "t": "Reconhecimento",
+            "d": "Ser tratado pelo nome e ver as suas preferências lembradas, a partir da segunda visita."
+          },
+          {
+            "t": "Antecipação",
+            "d": "Ter o que precisa antes de o pedir."
+          },
+          {
+            "t": "Personalização",
+            "d": "Uma estadia pensada para si, não um pacote igual para todos."
+          },
+          {
+            "t": "Discrição",
+            "d": "Privacidade e um serviço presente sem ser intrusivo."
+          },
+          {
+            "t": "Consistência",
+            "d": "O mesmo nível em todos os momentos e em todos os turnos, do telefone ao pequeno-almoço."
+          },
+          {
+            "t": "Tempo",
+            "d": "Sem esperas nem burocracia, na chegada e na saída."
+          },
+          {
+            "t": "Sentido de lugar",
+            "d": "Experiências autênticas, ligadas à cultura, à gastronomia e aos vinhos da região."
+          },
+          {
+            "t": "Contacto humano",
+            "d": "Tecnologia que facilita, com uma pessoa sempre disponível."
+          }
+        ]
+      },
+      "pricing": {
+        "id": "pricing",
+        "title": "Estratégia de pricing",
+        "intro": "No luxo, o preço faz parte da marca. Baixar o preço para encher o hotel costuma custar mais do que rende.",
+        "items": [
+          "Preço definido pelo valor percebido e pelo posicionamento, não só pela concorrência",
+          "Integridade e paridade de preços em todos os canais",
+          "Valor acrescentado em vez de desconto: upgrades, créditos de spa ou restaurante, experiências",
+          "Preço próprio para cada categoria de quarto e suite, com upselling antes da chegada",
+          "Estadias mínimas e restrições nas datas de maior procura",
+          "Tarifas negociadas para consórcios de agências de luxo",
+          "Receita total por hóspede, não só ocupação: alojamento, F&B, spa e experiências",
+          "Acompanhamento de ADR, RevPAR e índices face à concorrência direta"
+        ]
+      },
+      "channels": {
+        "id": "canais",
+        "title": "Canais de venda especializados",
+        "intro": "O cliente de luxo reserva muitas vezes através de quem confia. Estar nos canais certos vale mais do que estar em todos.",
+        "groups": [
+          {
+            "t": "Consórcios de agências de luxo",
+            "items": [
+              "Virtuoso",
+              "Signature Travel Network",
+              "Serandipians"
+            ]
+          },
+          {
+            "t": "Programas de luxo",
+            "items": [
+              "American Express Fine Hotels + Resorts",
+              "Programas de parceiros das grandes agências"
+            ]
+          },
+          {
+            "t": "Coleções e afiliações",
+            "items": [
+              "The Leading Hotels of the World",
+              "Relais & Châteaux",
+              "Preferred Hotels & Resorts",
+              "Small Luxury Hotels of the World"
+            ]
+          },
+          {
+            "t": "Feiras e eventos",
+            "items": [
+              "ILTM Cannes",
+              "Virtuoso Travel Week"
+            ]
+          },
+          {
+            "t": "Intermediários de confiança",
+            "items": [
+              "Travel designers e agências de luxo",
+              "DMC especializadas",
+              "Concierges e family offices"
+            ]
+          },
+          {
+            "t": "Canal direto",
+            "items": [
+              "Site e motor de reservas à altura do produto",
+              "CRM e comunicação antes da chegada",
+              "Programa para clientes repetentes"
+            ]
+          }
+        ]
+      },
+      "more": {
+        "id": "mais",
+        "title": "Outros temas que fazem a diferença",
+        "items": [
+          {
+            "t": "Guias e distinções",
+            "d": "Posicionamento para a Forbes Travel Guide, as Chaves MICHELIN para hotéis e as estrelas MICHELIN para restaurantes."
+          },
+          {
+            "t": "Recrutamento e formação",
+            "d": "Perfis, línguas e postura para o luxo, com autonomia para resolver problemas na hora."
+          },
+          {
+            "t": "Relação com o hóspede",
+            "d": "Perfis e preferências registados e usados antes, durante e depois da estadia."
+          },
+          {
+            "t": "F&B de luxo",
+            "d": "Restaurante como motor de reputação, carta de vinhos, pequeno-almoço à carta e serviço de quartos."
+          },
+          {
+            "t": "Spa e bem-estar",
+            "d": "Oferta, standards de tratamento e receita do spa."
+          },
+          {
+            "t": "Sustentabilidade credível",
+            "d": "Práticas e certificações reconhecidas, que a LQA também avalia."
+          },
+          {
+            "t": "Experiências e parcerias locais",
+            "d": "Produtores, enólogos, artesãos e guias que dão ao hotel um sentido de lugar."
+          },
+          {
+            "t": "Afiliação a coleções",
+            "d": "Escolha da coleção certa e preparação da candidatura."
+          }
+        ]
+      }
+    },
+
     /* -------------------------- CONTACTO ---------------------------- */
     contact: {
       title: 'Contacto | Ofício Hospitality',
@@ -324,7 +517,7 @@ export const content = {
     otherLangName: 'Português',
     skip: 'Skip to content',
     signature: 'by Diogo Fonseca e Silva',
-    nav: { home: 'Home', services: 'Services', contact: 'Contact', menu: 'Menu', close: 'Close' },
+    nav: { home: 'Home', services: 'Services', luxury: 'Luxury', contact: 'Contact', menu: 'Menu', close: 'Close' },
     cta: {
       contact: 'Get in touch',
       services: 'View services',
@@ -391,6 +584,17 @@ export const content = {
       },
       servicesTitle: 'Six areas of work',
       servicesText: 'Every project starts at one of these points. Many end up crossing more than one.',
+      luxury: {
+        "title": "Luxury hotels and restaurants",
+        "text": "A dedicated area for luxury hotels and restaurants: international standards, guest expectations, pricing and sales channels.",
+        "items": [
+          "LQA standards",
+          "What luxury guests expect",
+          "Pricing strategy",
+          "Specialised sales channels"
+        ],
+        "link": "See the luxury area"
+      },
       approach: {
         title: 'What you can expect',
         principles: [
@@ -559,6 +763,186 @@ export const content = {
           ],
         },
       ],
+    },
+
+    luxury: {
+      "title": "Luxury | Ofício Hospitality",
+      "description": "Advisory for luxury hotels and restaurants: LQA standards, what luxury guests expect, pricing strategy and specialised sales channels.",
+      "h1": "Luxury hotels and restaurants",
+      "intro": "In luxury, the gap between good and excellent decides the price a guest will pay. We help luxury hotels and restaurants meet international standards, set the right price and reach the right guests.",
+      "problemsTitle": "Common problems",
+      "problems": [
+        "LQA or Forbes scores below what the collection or affiliation requires",
+        "Service that is technically correct, but does not connect with the guest",
+        "Returning guests who are not recognised",
+        "Prices below the value of the product, or discounts that cheapen the brand",
+        "Reliance on OTAs and little presence with luxury travel advisors",
+        "Teams without specific training for luxury guests"
+      ],
+      "lqa": {
+        "id": "lqa",
+        "title": "LQA standards",
+        "text": [
+          "LQA (Leading Quality Assurance) is the independent company that audits luxury hotels, restaurants and spas worldwide, and whose results several luxury collections require.",
+          "Its assessors stay anonymously and evaluate more than 1,000 standards, from booking to departure: efficiency, cleanliness, product condition, wellness and sustainability. They also assess the team's emotional intelligence, meaning whether the guest felt recognised, listened to and well looked after."
+        ],
+        "howTitle": "How we help",
+        "how": [
+          "Gap analysis against the standards, before the audit",
+          "Standards manuals for every department",
+          "Team training, including emotional intelligence",
+          "Internal audits and mystery guest visits",
+          "Action plan after every audit",
+          "Score tracking until the target is reached"
+        ],
+        "note": "We also prepare hotels for Forbes Travel Guide standards."
+      },
+      "guest": {
+        "id": "cliente",
+        "title": "What luxury guests expect",
+        "intro": "Luxury guests do not pay only for a room or a meal. They pay to feel known and well cared for.",
+        "items": [
+          {
+            "t": "Recognition",
+            "d": "Being addressed by name, with preferences remembered from the second visit on."
+          },
+          {
+            "t": "Anticipation",
+            "d": "Having what they need before they ask."
+          },
+          {
+            "t": "Personalisation",
+            "d": "A stay designed for them, not the same package for everyone."
+          },
+          {
+            "t": "Discretion",
+            "d": "Privacy, and service that is present without being intrusive."
+          },
+          {
+            "t": "Consistency",
+            "d": "The same level at every moment and on every shift, from the phone to breakfast."
+          },
+          {
+            "t": "Time",
+            "d": "No waiting and no paperwork, on arrival or departure."
+          },
+          {
+            "t": "Sense of place",
+            "d": "Authentic experiences tied to local culture, food and wine."
+          },
+          {
+            "t": "Human contact",
+            "d": "Technology that helps, with a person always available."
+          }
+        ]
+      },
+      "pricing": {
+        "id": "pricing",
+        "title": "Pricing strategy",
+        "intro": "In luxury, price is part of the brand. Dropping rates to fill the hotel usually costs more than it brings in.",
+        "items": [
+          "Prices set by perceived value and positioning, not only by the competition",
+          "Rate integrity and parity across all channels",
+          "Added value instead of discounts: upgrades, spa or restaurant credits, experiences",
+          "A distinct price for each room and suite category, with upselling before arrival",
+          "Minimum stays and restrictions on peak dates",
+          "Negotiated rates for luxury travel consortia",
+          "Total revenue per guest, not just occupancy: rooms, F&B, spa and experiences",
+          "Tracking ADR, RevPAR and indices against the direct competitive set"
+        ]
+      },
+      "channels": {
+        "id": "canais",
+        "title": "Specialised sales channels",
+        "intro": "Luxury guests often book through someone they trust. Being in the right channels matters more than being in all of them.",
+        "groups": [
+          {
+            "t": "Luxury travel consortia",
+            "items": [
+              "Virtuoso",
+              "Signature Travel Network",
+              "Serandipians"
+            ]
+          },
+          {
+            "t": "Luxury programmes",
+            "items": [
+              "American Express Fine Hotels + Resorts",
+              "Partner programmes of leading agencies"
+            ]
+          },
+          {
+            "t": "Collections and affiliations",
+            "items": [
+              "The Leading Hotels of the World",
+              "Relais & Châteaux",
+              "Preferred Hotels & Resorts",
+              "Small Luxury Hotels of the World"
+            ]
+          },
+          {
+            "t": "Trade shows and events",
+            "items": [
+              "ILTM Cannes",
+              "Virtuoso Travel Week"
+            ]
+          },
+          {
+            "t": "Trusted intermediaries",
+            "items": [
+              "Travel designers and luxury agencies",
+              "Specialist DMCs",
+              "Concierges and family offices"
+            ]
+          },
+          {
+            "t": "Direct channel",
+            "items": [
+              "A website and booking engine that match the product",
+              "CRM and pre-arrival communication",
+              "A programme for returning guests"
+            ]
+          }
+        ]
+      },
+      "more": {
+        "id": "mais",
+        "title": "Other things that make the difference",
+        "items": [
+          {
+            "t": "Guides and awards",
+            "d": "Positioning for Forbes Travel Guide, MICHELIN Keys for hotels and MICHELIN Stars for restaurants."
+          },
+          {
+            "t": "Recruitment and training",
+            "d": "Profiles, languages and presence for luxury, with the autonomy to solve problems on the spot."
+          },
+          {
+            "t": "Guest relationships",
+            "d": "Profiles and preferences recorded and used before, during and after the stay."
+          },
+          {
+            "t": "Luxury F&B",
+            "d": "The restaurant as a reputation driver, the wine list, à la carte breakfast and in-room dining."
+          },
+          {
+            "t": "Spa and wellness",
+            "d": "Offer, treatment standards and spa revenue."
+          },
+          {
+            "t": "Credible sustainability",
+            "d": "Recognised practices and certifications, which LQA also assesses."
+          },
+          {
+            "t": "Local experiences and partners",
+            "d": "Producers, winemakers, artisans and guides who give the hotel a sense of place."
+          },
+          {
+            "t": "Joining a collection",
+            "d": "Choosing the right collection and preparing the application."
+          }
+        ]
+      }
     },
 
     contact: {

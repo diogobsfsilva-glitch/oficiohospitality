@@ -88,6 +88,7 @@ function header(lang, key, path) {
     <nav class="nav" id="nav" aria-label="${lang === 'pt' ? 'Principal' : 'Main'}">
       ${link('home', t.nav.home)}
       ${link('services', t.nav.services)}
+      ${link('luxury', t.nav.luxury)}
       ${link('contact', t.nav.contact)}
       <a class="lang" href="${href(path, PAGES[key][other])}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" aria-label="${esc(t.otherLangName)}">${t.otherLangLabel}</a>
       <a class="btn btn-primary btn-sm nav-cta" href="${contactUrl}">${esc(t.cta.contact)}</a>
@@ -131,6 +132,7 @@ function footer(lang, path) {
       <ul class="footer-list">
         <li><a href="${href(path, PAGES.home[lang])}">${esc(t.nav.home)}</a></li>
         <li><a href="${href(path, PAGES.services[lang])}">${esc(t.nav.services)}</a></li>
+        <li><a href="${href(path, PAGES.luxury[lang])}">${esc(t.nav.luxury)}</a></li>
         <li><a href="${href(path, PAGES.contact[lang])}">${esc(t.nav.contact)}</a></li>
       </ul>
     </div>
@@ -290,6 +292,19 @@ function homeBody(lang) {
   </div>
 </section>
 
+<section class="section lux-teaser" aria-labelledby="lux-teaser-title">
+  <div class="wrap lux-teaser-grid">
+    <div class="reveal">
+      <h2 id="lux-teaser-title">${esc(h.luxury.title)}</h2>
+      <p>${esc(h.luxury.text)}</p>
+      <a class="btn btn-light" href="${href(path, PAGES.luxury[lang])}">${esc(h.luxury.link)}${icon('arrow-right')}</a>
+    </div>
+    <ul class="lux-teaser-list">
+      ${h.luxury.items.map((i) => `<li class="reveal">${esc(i)}</li>`).join('')}
+    </ul>
+  </div>
+</section>
+
 <section class="section approach" aria-labelledby="approach-title">
   <div class="wrap approach-grid">
     <h2 id="approach-title" class="approach-title reveal">${esc(h.approach.title)}</h2>
@@ -344,6 +359,85 @@ ${s.items.map((it) => `
     </div>
   </div>
 </section>`).join('')}`;
+}
+
+function luxuryBody(lang) {
+  const L = content[lang].luxury;
+  const sections = [L.lqa, L.guest, L.pricing, L.channels, L.more];
+  return () => `
+<section class="page-head">
+  <div class="wrap">
+    <h1>${esc(L.h1)}</h1>
+    <p class="lead">${esc(L.intro)}</p>
+    <nav class="toc" aria-label="${esc(L.h1)}">
+      ${sections.map((x) => `<a href="#${x.id}">${esc(x.title)}</a>`).join('')}
+    </nav>
+  </div>
+</section>
+
+<section class="section lux-problems-section" aria-labelledby="lux-problems-title">
+  <div class="wrap">
+    <div class="service-problems lux-problems reveal">
+      <h2 id="lux-problems-title" class="lux-kicker">${esc(L.problemsTitle)}</h2>
+      <ul>${L.problems.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section lux-section" id="${L.lqa.id}" aria-labelledby="${L.lqa.id}-t">
+  <div class="wrap lux-split">
+    <div class="reveal">
+      <h2 id="${L.lqa.id}-t">${esc(L.lqa.title)}</h2>
+      ${L.lqa.text.map((x) => `<p class="lux-text">${esc(x)}</p>`).join('')}
+    </div>
+    <div class="service-includes reveal">
+      <h3>${esc(L.lqa.howTitle)}</h3>
+      <ul>${L.lqa.how.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+      <p class="lux-note">${esc(L.lqa.note)}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section lux-section lux-guest" id="${L.guest.id}" aria-labelledby="${L.guest.id}-t">
+  <div class="wrap">
+    <h2 id="${L.guest.id}-t" class="reveal">${esc(L.guest.title)}</h2>
+    <p class="lux-text reveal">${esc(L.guest.intro)}</p>
+    <ul class="expect-grid">
+      ${L.guest.items.map((x) => `<li class="expect reveal"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('')}
+    </ul>
+  </div>
+</section>
+
+<section class="section lux-section" id="${L.pricing.id}" aria-labelledby="${L.pricing.id}-t">
+  <div class="wrap lux-split lux-split-rev">
+    <div class="reveal">
+      <h2 id="${L.pricing.id}-t">${esc(L.pricing.title)}</h2>
+      <p class="lux-text">${esc(L.pricing.intro)}</p>
+    </div>
+    <ol class="pricing-list">
+      ${L.pricing.items.map((i) => `<li class="reveal">${esc(i)}</li>`).join('')}
+    </ol>
+  </div>
+</section>
+
+<section class="section lux-section lux-channels" id="${L.channels.id}" aria-labelledby="${L.channels.id}-t">
+  <div class="wrap">
+    <h2 id="${L.channels.id}-t" class="reveal">${esc(L.channels.title)}</h2>
+    <p class="lux-text reveal">${esc(L.channels.intro)}</p>
+    <div class="channel-groups">
+      ${L.channels.groups.map((g) => `<div class="channel-group reveal"><h3>${esc(g.t)}</h3><ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section lux-section" id="${L.more.id}" aria-labelledby="${L.more.id}-t">
+  <div class="wrap">
+    <h2 id="${L.more.id}-t" class="reveal">${esc(L.more.title)}</h2>
+    <dl class="more-list">
+      ${L.more.items.map((x) => `<div class="reveal"><dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd></div>`).join('')}
+    </dl>
+  </div>
+</section>`;
 }
 
 function contactBody(lang) {
@@ -471,6 +565,7 @@ cpSync(join(ROOT, 'src/assets'), join(OUT, 'assets'), {
 const builders = {
   home: (l) => ({ title: content[l].home.title, description: content[l].home.description, body: homeBody(l) }),
   services: (l) => ({ title: content[l].services.title, description: content[l].services.description, body: servicesBody(l) }),
+  luxury: (l) => ({ title: content[l].luxury.title, description: content[l].luxury.description, body: luxuryBody(l) }),
   contact: (l) => ({ title: content[l].contact.title, description: content[l].contact.description, body: contactBody(l), includeFinalCta: false }),
   privacy: (l) => ({ title: content[l].privacy.title, description: content[l].privacy.description, body: privacyBody(l), includeFinalCta: false }),
 };

@@ -2,10 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://oficiohospitality.com/</loc></url>
   <url><loc>https://oficiohospitality.com/servicos/</loc></url>
+  <url><loc>https://oficiohospitality.com/luxo/</loc></url>
   <url><loc>https://oficiohospitality.com/contacto/</loc></url>
   <url><loc>https://oficiohospitality.com/privacidade/</loc></url>
   <url><loc>https://oficiohospitality.com/en/</loc></url>
   <url><loc>https://oficiohospitality.com/en/services/</loc></url>
+  <url><loc>https://oficiohospitality.com/en/luxury/</loc></url>
   <url><loc>https://oficiohospitality.com/en/contact/</loc></url>
   <url><loc>https://oficiohospitality.com/en/privacy/</loc></url>
 </urlset>
