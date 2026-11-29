@@ -82,6 +82,7 @@ function header(lang, key, path) {
   <div class="wrap header-inner">
     <a class="brand" href="${href(path, PAGES.home[lang])}" aria-label="Ofício Hospitality">${LOGO}</a>
     <nav class="nav" id="nav" aria-label="${lang === 'pt' ? 'Principal' : 'Main'}">
+      ${link('home', t.nav.home)}
       ${link('services', t.nav.services)}
       ${link('contact', t.nav.contact)}
       <a class="lang" href="${href(path, PAGES[key][other])}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" aria-label="${esc(t.otherLangName)}">${t.otherLangLabel}</a>
@@ -124,6 +125,7 @@ function footer(lang, path) {
     <div>
       <h2 class="footer-h">${esc(t.footer.pages)}</h2>
       <ul class="footer-list">
+        <li><a href="${href(path, PAGES.home[lang])}">${esc(t.nav.home)}</a></li>
         <li><a href="${href(path, PAGES.services[lang])}">${esc(t.nav.services)}</a></li>
         <li><a href="${href(path, PAGES.contact[lang])}">${esc(t.nav.contact)}</a></li>
       </ul>

@@ -20,7 +20,7 @@ export const content = {
     otherLangName: 'English',
     skip: 'Saltar para o conteúdo',
     signature: 'por Diogo Fonseca e Silva',
-    nav: { services: 'Serviços', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
+    nav: { home: 'Início', services: 'Serviços', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
     cta: {
       contact: 'Contactar',
       services: 'Ver serviços',
@@ -324,7 +324,7 @@ export const content = {
     otherLangName: 'Português',
     skip: 'Skip to content',
     signature: 'by Diogo Fonseca e Silva',
-    nav: { services: 'Services', contact: 'Contact', menu: 'Menu', close: 'Close' },
+    nav: { home: 'Home', services: 'Services', contact: 'Contact', menu: 'Menu', close: 'Close' },
     cta: {
       contact: 'Get in touch',
       services: 'View services',
