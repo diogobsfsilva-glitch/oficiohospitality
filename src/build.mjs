@@ -274,7 +274,6 @@ function homeBody(lang) {
   </div>
 </section>
 
-<div class="wrap photo-band reveal">${photo(path, 'lobby', lang, { sizes: '(max-width: 1240px) 100vw, 1160px' })}</div>
 
 <section class="section audiences" aria-labelledby="aud-title">
   <div class="wrap">
@@ -401,7 +400,6 @@ function luxuryBody(lang) {
   </div>
 </section>
 
-<div class="wrap photo-band photo-band-lux reveal">${photo(path, 'suite', lang, { sizes: '(max-width: 1240px) 100vw, 1160px' })}</div>
 
 <section class="section lux-problems-section" aria-labelledby="lux-problems-title">
   <div class="wrap">
