@@ -57,7 +57,6 @@ const whatsappDisplay = () => {
   const wa = config.whatsapp.replace(/\D/g, '');
   return config.phone && config.phone.replace(/\D/g, '') === wa ? config.phone : `+${wa}`;
 };
-const bookHref = (from, lang) => config.bookingUrl || href(from, PAGES.contact[lang], 'formulario');
 const isExternal = (url) => /^https?:/.test(url);
 const extAttrs = (url) => (isExternal(url) ? ' target="_blank" rel="noopener"' : '');
 
@@ -67,7 +66,7 @@ function header(lang, key, path) {
   const t = content[lang];
   const other = lang === 'pt' ? 'en' : 'pt';
   const link = (k, label) => `<a href="${href(path, PAGES[k][lang])}"${k === key ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
-  const book = bookHref(path, lang);
+  const contactUrl = href(path, PAGES.contact[lang]);
   return `
 <a class="skip" href="#conteudo">${esc(t.skip)}</a>
 <header class="site-header" data-header>
@@ -80,7 +79,7 @@ function header(lang, key, path) {
       ${link('experience', t.nav.experience)}
       ${link('contact', t.nav.contact)}
       <a class="lang" href="${href(path, PAGES[key][other])}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" aria-label="${esc(t.otherLangName)}">${t.otherLangLabel}</a>
-      <a class="btn btn-primary btn-sm nav-cta" href="${book}"${extAttrs(book)}>${esc(t.cta.book)}</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="${contactUrl}">${esc(t.cta.contact)}</a>
     </nav>
     <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" data-open-label="${esc(t.nav.menu)}" data-close-label="${esc(t.nav.close)}">
       <span class="nav-toggle-open">${icon('list')}</span><span class="nav-toggle-close">${icon('x')}</span>
@@ -92,15 +91,15 @@ function header(lang, key, path) {
 
 function finalCta(lang, path) {
   const t = content[lang];
-  const book = bookHref(path, lang);
+  const telHref = config.phone ? `tel:${config.phone.replace(/\s/g, '')}` : '#';
   return `
 <section class="final-cta" aria-labelledby="final-cta-title">
   <div class="wrap final-cta-inner reveal">
     <h2 id="final-cta-title">${esc(t.finalCta.title)}</h2>
     <p>${esc(t.finalCta.text)}</p>
     <div class="final-cta-actions">
-      <a class="btn btn-light" href="${book}"${extAttrs(book)}>${icon('calendar-blank')}${esc(t.cta.book)}</a>
-      <p class="final-cta-alt">${esc(t.finalCta.or)} <a href="${whatsappHref(t)}" target="_blank" rel="noopener">${esc(t.finalCta.whatsapp)}</a> ${esc(t.finalCta.orWord)} <a href="${href(path, PAGES.contact[lang], 'formulario')}">${esc(t.finalCta.message)}</a>.</p>
+      <a class="btn btn-light" href="${href(path, PAGES.contact[lang])}">${esc(t.cta.contact)}${icon('arrow-right')}</a>
+      <p class="final-cta-alt">${esc(t.finalCta.or)} <a href="${whatsappHref(t)}" target="_blank" rel="noopener">${esc(t.finalCta.whatsapp)}</a> ${esc(t.finalCta.orWord)} <a href="${telHref}">${esc(t.finalCta.call)}${config.phone ? ` ${esc(config.phone).replace(/ /g, '&nbsp;')}` : ''}</a>.</p>
     </div>
   </div>
 </section>`;
@@ -220,7 +219,7 @@ function homeBody(lang) {
   const h = t.home;
   const s = t.services;
   return (path) => {
-    const book = bookHref(path, lang);
+    const contactUrl = href(path, PAGES.contact[lang]);
     const svcHref = (anchor) => href(path, PAGES.services[lang], anchor);
     const audience = (a, variant) => `
       <article class="audience audience-${variant} reveal">
@@ -236,7 +235,7 @@ function homeBody(lang) {
       <h1>${esc(h.hero.title)}</h1>
       <p class="lead">${esc(h.hero.text)}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="${book}"${extAttrs(book)}>${icon('calendar-blank')}${esc(t.cta.book)}</a>
+        <a class="btn btn-primary" href="${contactUrl}">${esc(t.cta.contact)}${icon('arrow-right')}</a>
         <a class="btn btn-ghost" href="${svcHref()}">${esc(t.cta.services)}</a>
       </div>
     </div>
@@ -423,7 +422,7 @@ function contactBody(lang) {
 <section class="section contact-section">
   <div class="wrap contact-grid">
     <ul class="channels">
-      ${channel('book', 'calendar-blank', config.bookingUrl || '#formulario', config.bookingUrl ? esc(new URL(config.bookingUrl).host) : ph('', 'bookingUrl', t))}
+      ${channel('phone', 'phone', config.phone ? `tel:${config.phone.replace(/\s/g, '')}` : '#', ph(config.phone, 'phone', t))}
       ${channel('whatsapp', 'whatsapp-logo', wa, config.whatsapp ? esc(whatsappDisplay()) : ph('', 'whatsapp', t))}
       ${channel('email', 'envelope-simple', mail, ph(config.email, 'email', t))}
     </ul>

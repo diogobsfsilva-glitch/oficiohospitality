@@ -43,7 +43,6 @@ Enquanto estes campos estiverem vazios, o site mostra-os destacados a amarelo e 
 | `email` | Email de contacto (ex.: `diogo@oficiohospitality.pt`) |
 | `phone` | Telefone, como deve aparecer (ex.: `+351 912 345 678`) |
 | `whatsapp` | Número de WhatsApp com indicativo, só algarismos (ex.: `351912345678`) |
-| `bookingUrl` | Ligação da agenda para marcar chamadas (Calendly, Cal.com, Google Calendar) |
 | `formEndpoint` | Endereço do serviço que recebe o formulário (ex.: Formspree). Se ficar vazio, o formulário abre o email do visitante com a mensagem preenchida. |
 | `company.legalName`, `nif`, `address` | Dados da empresa para a política de privacidade |
 | `siteUrl` | Endereço oficial do site, usado em SEO e partilhas (`https://oficiohospitality.com`). |

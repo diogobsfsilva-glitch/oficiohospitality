@@ -23,7 +23,7 @@ export const content = {
     signature: 'por Diogo Fonseca e Silva',
     nav: { services: 'Serviços', experience: 'Percurso', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
     cta: {
-      book: 'Marcar conversa',
+      contact: 'Contactar',
       services: 'Ver serviços',
       whatsapp: 'WhatsApp',
       message: 'Enviar mensagem',
@@ -42,11 +42,11 @@ export const content = {
 
     finalCta: {
       title: 'Tem um projeto em mãos?',
-      text: 'Uma primeira conversa de 30 minutos, sem compromisso, para perceber o ponto de partida e o que faz sentido fazer.',
+      text: 'Uma primeira conversa, sem compromisso, para perceber o ponto de partida e o que faz sentido fazer.',
       or: 'Também pode',
       whatsapp: 'falar por WhatsApp',
       orWord: 'ou',
-      message: 'enviar uma mensagem',
+      call: 'ligar para',
     },
 
     /* ---------------------------- HOME ------------------------------ */
@@ -358,7 +358,7 @@ export const content = {
       h1: 'Vamos falar do seu projeto',
       intro: 'Escolha a forma que lhe for mais prática. Respondo pessoalmente a cada pedido.',
       channels: {
-        book: { title: 'Marcar conversa', text: '30 minutos por videochamada, na data que lhe der mais jeito.', action: 'Escolher horário' },
+        phone: { title: 'Telefone', text: 'Para falar diretamente comigo.', action: 'Ligar' },
         whatsapp: { title: 'WhatsApp', text: 'Para uma pergunta rápida ou para combinar uma visita.', action: 'Abrir conversa' },
         email: { title: 'Email', text: 'Para enviar documentos ou uma descrição mais longa.', action: 'Escrever email' },
       },
@@ -418,7 +418,7 @@ export const content = {
     signature: 'by Diogo Fonseca e Silva',
     nav: { services: 'Services', experience: 'Experience', contact: 'Contact', menu: 'Menu', close: 'Close' },
     cta: {
-      book: 'Book a call',
+      contact: 'Get in touch',
       services: 'View services',
       whatsapp: 'WhatsApp',
       message: 'Send a message',
@@ -437,11 +437,11 @@ export const content = {
 
     finalCta: {
       title: 'Working on a project?',
-      text: 'A first 30-minute conversation, with no commitment, to understand where you stand and what is worth doing.',
+      text: 'A first conversation, with no commitment, to understand where you stand and what is worth doing.',
       or: 'You can also',
       whatsapp: 'message on WhatsApp',
       orWord: 'or',
-      message: 'send a message',
+      call: 'call',
     },
 
     home: {
@@ -749,7 +749,7 @@ export const content = {
       h1: 'Let’s talk about your project',
       intro: 'Use whichever is easiest for you. I reply to every enquiry personally.',
       channels: {
-        book: { title: 'Book a call', text: '30 minutes by video call, at a time that suits you.', action: 'Pick a time' },
+        phone: { title: 'Phone', text: 'To speak to me directly.', action: 'Call' },
         whatsapp: { title: 'WhatsApp', text: 'For a quick question or to arrange a visit.', action: 'Open chat' },
         email: { title: 'Email', text: 'To send documents or a longer description.', action: 'Write an email' },
       },
