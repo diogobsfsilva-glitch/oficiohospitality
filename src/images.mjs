@@ -3,15 +3,15 @@
 // A origem fica registada aqui para referência.
 
 export const PHOTOS = {
-  'quarto-lencol': {
-    ratio: [3, 2], widths: [800, 1400],
-    alt: { pt: 'Mãos de luvas brancas a esticar o lençol de uma cama de hotel', en: 'White-gloved hands smoothing the sheet on a hotel bed' },
-    source: 'Pexels', url: 'https://www.pexels.com/photo/woman-fixing-the-linen-of-a-bed-6466479/',
+  'quarto-hotel': {
+    ratio: [16, 10], widths: [800, 1058],
+    alt: { pt: 'Quarto de hotel de luxo ao pôr do sol, com banheira junto à janela e vista para o mar', en: 'Luxury hotel room at sunset, with a bathtub by the window and a sea view' },
+    source: 'Imagens do cliente (direitos próprios)', url: '',
   },
-  'mesa-restaurante': {
-    ratio: [3, 2], widths: [800, 1400],
-    alt: { pt: 'Mesa de restaurante posta com copos, pão e flores', en: 'Restaurant table set with glasses, bread and flowers' },
-    source: 'Unsplash', url: 'https://unsplash.com/photos/table-setting-with-wine-glasses-bread-and-flowers-k0wvSVWwcAo',
+  'sala-restaurante': {
+    ratio: [16, 10], widths: [800, 1231],
+    alt: { pt: 'Sala de restaurante com candeeiros de globos, bar ao fundo e mesas postas', en: 'Restaurant dining room with globe chandeliers, a bar behind and set tables' },
+    source: 'Imagens do cliente (direitos próprios)', url: '',
   },
   obra: {
     ratio: [4, 3], widths: [800, 1400],

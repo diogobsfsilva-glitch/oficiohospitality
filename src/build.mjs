@@ -278,8 +278,8 @@ function homeBody(lang) {
     <p class="eyebrow reveal">${esc(h.eyebrows.audiences)}</p>
     <h2 id="aud-title" class="reveal">${esc(h.audiences.title)}</h2>
     <div class="audience-grid">
-      ${audience(h.audiences.hotels, 'hotels', 'quarto-lencol')}
-      ${audience(h.audiences.restaurants, 'restaurants', 'mesa-restaurante')}
+      ${audience(h.audiences.hotels, 'hotels', 'quarto-hotel')}
+      ${audience(h.audiences.restaurants, 'restaurants', 'sala-restaurante')}
     </div>
   </div>
 </section>
