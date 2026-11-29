@@ -9,7 +9,7 @@ export const PAGES = {
   privacy:    { pt: 'privacidade/', en: 'en/privacy/' },
 };
 
-const SERVICE_IDS = ['pre-abertura', 'operacao', 'restauracao', 'proprietario', 'lideranca'];
+const SERVICE_IDS = ['pre-abertura', 'operacao', 'restauracao', 'proprietario', 'lideranca', 'inteligencia-artificial'];
 
 export const content = {
   /* ------------------------------------------------------------------ */
@@ -52,10 +52,10 @@ export const content = {
     /* ---------------------------- HOME ------------------------------ */
     home: {
       title: 'Ofício Hospitality | Consultoria em hotelaria e restauração',
-      description: 'Consultoria em hotelaria e restauração conduzida por Diogo Fonseca e Silva: pré-abertura de hotéis, melhoria operacional, F&B, representação do proprietário e formação de liderança.',
+      description: 'Consultoria em hotelaria e restauração conduzida por Diogo Fonseca e Silva: pré-abertura de hotéis, melhoria operacional, F&B, representação do proprietário, formação de liderança e aplicações de IA.',
       hero: {
         title: 'Hotelaria e restauração, aconselhadas por quem as opera.',
-        text: 'Pré-abertura, rentabilidade e F&B para proprietários e investidores. Conduzido pessoalmente por Diogo Fonseca e Silva.',
+        text: 'Pré-abertura, rentabilidade, F&B e aplicações de IA para proprietários e investidores. Conduzido pessoalmente por Diogo Fonseca e Silva.',
         panelFigure: '30+',
         panelLabel: 'anos a dirigir hotéis de luxo e restaurantes',
         panelList: ['The Leading Hotels of the World', 'Relais & Châteaux', 'Altis Hotels'],
@@ -76,6 +76,7 @@ export const content = {
             'Diagnóstico de operação e rentabilidade',
             'Representação do proprietário junto do operador',
             'Gestão interina em fases de transição',
+            'Aplicações de IA para a operação',
           ],
           link: 'Serviços para hotéis',
           anchor: 'pre-abertura',
@@ -88,12 +89,13 @@ export const content = {
             'Fichas técnicas e food cost',
             'Organização de sala e cozinha',
             'Formação de chefias e equipas',
+            'Aplicações de IA para a operação',
           ],
           link: 'Serviços para restaurantes',
           anchor: 'restauracao',
         },
       },
-      servicesTitle: 'Cinco áreas de trabalho',
+      servicesTitle: 'Seis áreas de trabalho',
       servicesText: 'Cada projeto começa num destes pontos. Muitos acabam por cruzar mais do que um.',
       approach: {
         quote: 'Boas operações são o que transforma um belo edifício numa experiência inesquecível.',
@@ -128,9 +130,9 @@ export const content = {
     /* -------------------------- SERVIÇOS ---------------------------- */
     services: {
       title: 'Serviços | Ofício Hospitality',
-      description: 'Pré-abertura de hotéis, diagnóstico operacional, consultoria de F&B e restauração, representação do proprietário e formação de equipas de liderança.',
+      description: 'Pré-abertura de hotéis, diagnóstico operacional, consultoria de F&B e restauração, representação do proprietário, formação de equipas de liderança e aplicações de IA.',
       h1: 'Serviços',
-      intro: 'Cinco áreas, pensadas para hotéis e restaurantes independentes. O trabalho é feito por mim, do diagnóstico à passagem à equipa.',
+      intro: 'Seis áreas, pensadas para hotéis e restaurantes independentes. O trabalho é feito por mim, do diagnóstico à passagem à equipa.',
       problems: 'Problemas habituais',
       includes: 'O que inclui',
       basis: 'Experiência que sustenta',
@@ -256,6 +258,31 @@ export const content = {
             'Planos de sucessão',
           ],
           basis: 'Liderança direta de 16 diretores e de uma organização com 520 colaboradores na Altis Hotels.',
+        },
+        {
+          id: SERVICE_IDS[5],
+          title: 'Aplicações de IA para hotelaria e restauração',
+          short: 'Ferramentas à medida que poupam horas e melhoram decisões.',
+          intro: 'Aplicações de inteligência artificial desenhadas para os processos reais do seu hotel ou restaurante, que libertam a equipa de tarefas repetitivas e dão melhor informação a quem decide.',
+          tags: ['hotels', 'restaurants'],
+          problems: [
+            'Equipas a perder horas em tarefas manuais e repetitivas',
+            'Informação espalhada por folhas de cálculo e sistemas que não comunicam',
+            'Relatórios que chegam tarde demais para decidir',
+            'Respostas lentas a pedidos, emails e avaliações de hóspedes',
+            'Ferramentas genéricas que não se ajustam à operação',
+            'Vontade de usar IA sem saber por onde começar',
+          ],
+          includes: [
+            'Levantamento de processos e oportunidades de automação',
+            'Assistentes para pedidos, emails e avaliações de hóspedes',
+            'Painéis e relatórios automáticos de indicadores',
+            'Apoio à previsão de procura, compras e escalas',
+            'Ligação aos sistemas que já usa',
+            'Formação da equipa nas novas ferramentas',
+            'Proteção de dados e cumprimento do RGPD',
+          ],
+          basis: 'Desenvolvo aplicações com ferramentas de IA como o Claude Code e o Cursor, e conheço por dentro os processos que elas vêm simplificar: mais de 30 anos a gerir hotéis e restaurantes.',
         },
       ],
     },
@@ -420,10 +447,10 @@ export const content = {
 
     home: {
       title: 'Ofício Hospitality | Hotel and restaurant advisory',
-      description: 'Hotel and restaurant advisory led by Diogo Fonseca e Silva: hotel pre-opening, operational improvement, F&B, owner representation and leadership development.',
+      description: 'Hotel and restaurant advisory led by Diogo Fonseca e Silva: hotel pre-opening, operational improvement, F&B, owner representation, leadership development and AI applications.',
       hero: {
         title: 'Hotel and restaurant advisory from someone who runs them.',
-        text: 'Pre-opening, profitability and F&B for owners and investors. Led personally by Diogo Fonseca e Silva.',
+        text: 'Pre-opening, profitability, F&B and AI applications for owners and investors. Led personally by Diogo Fonseca e Silva.',
         panelFigure: '30+',
         panelLabel: 'years running luxury hotels and restaurants',
         panelList: ['The Leading Hotels of the World', 'Relais & Châteaux', 'Altis Hotels'],
@@ -444,6 +471,7 @@ export const content = {
             'Operational and profitability review',
             'Owner representation with the operator',
             'Interim management during transitions',
+            'AI applications for operations',
           ],
           link: 'Services for hotels',
           anchor: 'pre-abertura',
@@ -456,12 +484,13 @@ export const content = {
             'Recipe costing and food cost',
             'Front and back of house organisation',
             'Training for managers and teams',
+            'AI applications for operations',
           ],
           link: 'Services for restaurants',
           anchor: 'restauracao',
         },
       },
-      servicesTitle: 'Five areas of work',
+      servicesTitle: 'Six areas of work',
       servicesText: 'Every project starts at one of these points. Many end up crossing more than one.',
       approach: {
         quote: 'Great operations are what turn a beautiful property into an unforgettable experience.',
@@ -495,9 +524,9 @@ export const content = {
 
     services: {
       title: 'Services | Ofício Hospitality',
-      description: 'Hotel pre-opening, operational reviews, F&B and restaurant consulting, owner representation and leadership development.',
+      description: 'Hotel pre-opening, operational reviews, F&B and restaurant consulting, owner representation, leadership development and AI applications.',
       h1: 'Services',
-      intro: 'Five areas, designed for independent hotels and restaurants. I do the work myself, from the first review to the handover to your team.',
+      intro: 'Six areas, designed for independent hotels and restaurants. I do the work myself, from the first review to the handover to your team.',
       problems: 'Common problems',
       includes: 'What it includes',
       basis: 'Experience behind it',
@@ -623,6 +652,31 @@ export const content = {
             'Succession planning',
           ],
           basis: 'Direct leadership of 16 directors and an organisation of 520 people at Altis Hotels.',
+        },
+        {
+          id: SERVICE_IDS[5],
+          title: 'AI applications for hotels and restaurants',
+          short: 'Tailored tools that save hours and sharpen decisions.',
+          intro: 'Artificial intelligence applications built around how your hotel or restaurant actually runs, freeing your team from repetitive tasks and giving decision-makers better information.',
+          tags: ['hotels', 'restaurants'],
+          problems: [
+            'Teams losing hours to manual, repetitive tasks',
+            'Information scattered across spreadsheets and systems that do not talk to each other',
+            'Reports that arrive too late to act on',
+            'Slow replies to guest requests, emails and reviews',
+            'Off-the-shelf tools that do not fit the operation',
+            'Wanting to use AI without knowing where to start',
+          ],
+          includes: [
+            'Process review and automation opportunities',
+            'Assistants for guest requests, emails and reviews',
+            'Automated KPI dashboards and reports',
+            'Support for demand forecasting, purchasing and rostering',
+            'Connection to the systems you already use',
+            'Team training on the new tools',
+            'Data protection and GDPR compliance',
+          ],
+          basis: 'I build applications with AI tools such as Claude Code and Cursor, and I know from the inside the processes they simplify: over 30 years running hotels and restaurants.',
         },
       ],
     },
