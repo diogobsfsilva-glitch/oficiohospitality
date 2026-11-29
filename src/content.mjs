@@ -52,7 +52,7 @@ export const content = {
       title: 'Ofício Hospitality | Consultoria em hotelaria e restauração',
       description: 'Consultoria em hotelaria e restauração conduzida por Diogo Fonseca e Silva: pré-abertura de hotéis, melhoria operacional, F&B, representação do proprietário, formação de liderança e aplicações de IA.',
       hero: {
-        title: 'Hotelaria e restauração, aconselhadas por quem as opera.',
+        title: 'Consultoria para hotéis e restaurantes que querem operar melhor.',
         text: 'Pré-abertura, rentabilidade, F&B e aplicações de IA para proprietários e investidores. Conduzido pessoalmente por Diogo Fonseca e Silva.',
         quote: 'Boas operações são o que transforma um belo edifício numa experiência inesquecível.',
         linkedin: 'Ver perfil no LinkedIn',
@@ -355,7 +355,7 @@ export const content = {
       title: 'Ofício Hospitality | Hotel and restaurant advisory',
       description: 'Hotel and restaurant advisory led by Diogo Fonseca e Silva: hotel pre-opening, operational improvement, F&B, owner representation, leadership development and AI applications.',
       hero: {
-        title: 'Hotel and restaurant advisory from someone who runs them.',
+        title: 'Advisory for hotels and restaurants that want to run better.',
         text: 'Pre-opening, profitability, F&B and AI applications for owners and investors. Led personally by Diogo Fonseca e Silva.',
         quote: 'Great operations are what turn a beautiful property into an unforgettable experience.',
         linkedin: 'View LinkedIn profile',
