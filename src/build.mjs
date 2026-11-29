@@ -472,7 +472,7 @@ function luxuryBody(lang) {
         <h2 id="${L.guest.id}-t" class="reveal">${esc(L.guest.title)}</h2>
         <p class="lux-text reveal">${esc(L.guest.intro)}</p>
       </div>
-      <div class="lux-guest-photo reveal">${photo(path, 'vinho', lang, { sizes: '(max-width: 860px) 100vw, 420px' })}</div>
+      <div class="lux-guest-photo reveal">${photo(path, 'rececao-luxo', lang, { sizes: '(max-width: 860px) 100vw, 420px' })}</div>
     </div>
     <ul class="expect-grid">
       ${L.guest.items.map((x) => `<li class="expect reveal"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('')}

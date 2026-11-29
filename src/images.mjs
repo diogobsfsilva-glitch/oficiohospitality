@@ -38,10 +38,10 @@ export const PHOTOS = {
     alt: { pt: 'Spa de hotel de luxo com camas de massagem, velas e um tanque de água em pedra', en: 'Luxury hotel spa with treatment beds, candles and a stone water pool' },
     source: 'Imagens do cliente (direitos próprios), tom ajustado', url: '',
   },
-  vinho: {
-    ratio: [4, 5], widths: [700, 1200],
-    alt: { pt: 'Vinho tinto a ser servido num copo', en: 'Red wine being poured into a glass' },
-    source: 'Pexels', url: 'https://www.pexels.com/photo/crop-man-pouring-red-wine-in-glass-in-restaurant-3756623/',
+  'rececao-luxo': {
+    ratio: [4, 5], widths: [700, 1036],
+    alt: { pt: 'Receção de hotel de luxo com balcão de mármore, chave numa bandeja e uma rececionista a atender uma hóspede', en: 'Luxury hotel front desk with a marble counter, a key on a tray and a receptionist welcoming a guest' },
+    source: 'Imagens do cliente (direitos próprios), tom ajustado', url: '',
   },
   empregado: {
     ratio: [4, 5], widths: [700, 1057],
