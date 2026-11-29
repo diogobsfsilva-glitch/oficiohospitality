@@ -54,7 +54,7 @@ export const content = {
       hero: {
         title: 'Hotéis e restaurantes mais rentáveis, do conceito à operação.',
         text: 'Pré-abertura, rentabilidade, F&B e aplicações de IA para proprietários e investidores. Conduzido pessoalmente por Diogo Fonseca e Silva.',
-        quote: 'Boas operações são o que transforma um belo edifício numa experiência inesquecível.',
+        quote: 'Colaboradores bem formados e motivados são o que transforma um espaço numa experiência inesquecível.',
         linkedin: 'Ver perfil no LinkedIn',
       },
       audiences: {
@@ -357,7 +357,7 @@ export const content = {
       hero: {
         title: 'More profitable hotels and restaurants, from concept to operation.',
         text: 'Pre-opening, profitability, F&B and AI applications for owners and investors. Led personally by Diogo Fonseca e Silva.',
-        quote: 'Great operations are what turn a beautiful property into an unforgettable experience.',
+        quote: 'Well-trained, motivated people are what turn a space into an unforgettable experience.',
         linkedin: 'View LinkedIn profile',
       },
       audiences: {
