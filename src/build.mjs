@@ -61,7 +61,7 @@ function photo(fromPath, key, lang, { sizes = '100vw', eager = false, cls = 'pho
   const p = PHOTOS[key];
   if (!p) throw new Error(`Fotografia desconhecida: ${key}`);
   const [rw, rh] = p.ratio;
-  const src = (w) => asset(fromPath, `img/photos/${key}-${w}.webp`);
+  const src = (w) => versioned(fromPath, `img/photos/${key}-${w}.webp`);
   const big = p.widths[p.widths.length - 1];
   return `<img class="${cls}" src="${src(p.widths[0])}" srcset="${p.widths.map((w) => `${src(w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${big}" height="${Math.round(big * rh / rw)}" alt="${esc(p.alt[lang])}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
 }
