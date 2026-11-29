@@ -13,10 +13,10 @@ export const PHOTOS = {
     alt: { pt: 'Sala de restaurante com candeeiros de globos, bar ao fundo e mesas postas', en: 'Restaurant dining room with globe chandeliers, a bar behind and set tables' },
     source: 'Imagens do cliente (direitos próprios)', url: '',
   },
-  obra: {
-    ratio: [4, 3], widths: [800, 1400],
-    alt: { pt: 'Espaço interior em obra, com ferramentas no chão', en: 'Interior space under construction, with tools on the floor' },
-    source: 'Pexels', url: 'https://www.pexels.com/photo/renovation-of-interior-15124969/',
+  'pre-abertura-planta': {
+    ratio: [16, 9], widths: [800, 1474],
+    alt: { pt: 'Planta de arquitetura com capacete de obra, maqueta de uma casa, régua e fita métrica, e uma mão a tomar notas', en: 'Architectural floor plan with a hard hat, a model house, a ruler and a tape measure, and a hand taking notes' },
+    source: 'Imagens do cliente (direitos próprios)', url: '',
   },
   analise: {
     ratio: [4, 3], widths: [800, 1400],
@@ -66,7 +66,7 @@ export const GALLERY = ['equipa-quarto', 'equipa-room-service', 'equipa-bar', 'e
 
 // Fotografia de cada área de serviço (pelo id do serviço).
 export const SERVICE_PHOTOS = {
-  'pre-abertura': 'obra',
+  'pre-abertura': 'pre-abertura-planta',
   operacao: 'analise',
   restauracao: 'carta',
   proprietario: 'reuniao',
