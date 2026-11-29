@@ -139,7 +139,6 @@ function footer(lang, path) {
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand brand-footer" href="${href(path, PAGES.home[lang])}" aria-label="Ofício Hospitality">${LOGO}</a>
-      <p class="footer-sig">${esc(t.signature)}</p>
       <p>${esc(t.footer.line)}</p>
     </div>
     <div>
@@ -412,7 +411,6 @@ function aboutBody(lang) {
         : `<div class="about-photo-missing"><span>${esc(A.photoMissing)}</span></div>`}
     </div>
     <div class="about-text">
-      <p class="about-kicker reveal">${esc(A.kicker)}</p>
       <h1 class="reveal">${esc(A.name)}</h1>
       <p class="about-role reveal">${esc(A.role)}</p>
       <ul class="about-contacts reveal">

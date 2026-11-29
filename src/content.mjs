@@ -21,7 +21,6 @@ export const content = {
     otherLangLabel: 'EN',
     otherLangName: 'English',
     skip: 'Saltar para o conteúdo',
-    signature: 'por Diogo Fonseca e Silva',
     nav: { home: 'Início', services: 'Serviços', luxury: 'Luxo', about: 'Quem somos', contact: 'Contacto', menu: 'Menu', close: 'Fechar' },
     cta: {
       contact: 'Contactar',
@@ -298,7 +297,6 @@ export const content = {
     about: {
       title: 'Quem somos | Ofício Hospitality',
       description: 'Diogo Fonseca e Silva, fundador da Ofício Hospitality: direção de operações hoteleiras, restauração, aberturas de hotéis e gestão de equipas grandes.',
-      kicker: 'Muito prazer',
       name: 'Diogo Fonseca e Silva',
       role: 'Fundador da Ofício Hospitality',
       photoAlt: 'Diogo Fonseca e Silva',
@@ -559,7 +557,6 @@ export const content = {
     otherLangLabel: 'PT',
     otherLangName: 'Português',
     skip: 'Skip to content',
-    signature: 'by Diogo Fonseca e Silva',
     nav: { home: 'Home', services: 'Services', luxury: 'Luxury', about: 'About us', contact: 'Contact', menu: 'Menu', close: 'Close' },
     cta: {
       contact: 'Get in touch',
@@ -833,7 +830,6 @@ export const content = {
     about: {
       title: 'About us | Ofício Hospitality',
       description: 'Diogo Fonseca e Silva, founder of Ofício Hospitality: hotel operations leadership, restaurants, hotel openings and large teams.',
-      kicker: 'Nice to meet you',
       name: 'Diogo Fonseca e Silva',
       role: 'Founder, Ofício Hospitality',
       photoAlt: 'Diogo Fonseca e Silva',
