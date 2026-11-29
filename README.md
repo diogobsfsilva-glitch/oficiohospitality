@@ -46,6 +46,20 @@ Enquanto estes campos estiverem vazios, o site mostra-os destacados a amarelo e 
 | `company.legalName`, `nif`, `address` | Dados da empresa para a política de privacidade |
 | `siteUrl` | Endereço oficial do site, usado em SEO e partilhas (`https://oficiohospitality.com`). |
 
+## Logotipo
+
+Os ficheiros do logotipo estão em `brand/`:
+
+| Ficheiro | Uso |
+|---|---|
+| `oficio-logo-tinta.svg` / `.png` | Logotipo em escuro, para fundos claros (documentos, propostas, assinatura de email) |
+| `oficio-logo-branco.svg` / `.png` | Logotipo em branco, para fundos escuros ou azuis |
+| `oficio-logo-azul.svg` / `.png` | Logotipo em azul cobalto |
+| `oficio-icone.svg` / `.png` | Ícone quadrado (foto de perfil no LinkedIn, WhatsApp) |
+
+Os SVG têm o texto convertido em contornos, por isso não dependem das fontes instaladas. Para os regenerar:
+`python scripts/logo.py` (requer `pip install fonttools brotli`) e depois `node scripts/brand-png.cjs`.
+
 ## Outros comandos
 
 ```bash

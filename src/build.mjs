@@ -28,6 +28,15 @@ const ICONS = Object.fromEntries(
 );
 const icon = (name) => ICONS[name] || '';
 
+// Logotipo (proposta A) em contornos, a herdar a cor do texto para funcionar em fundo claro, azul e no modo escuro.
+const LOGO = readFileSync(join(ROOT, 'brand/oficio-logo-tinta.svg'), 'utf8')
+  .trim()
+  .replace(/ width="[^"]*" height="[^"]*"/, '')
+  .replace(' role="img" aria-label="Ofício Hospitality"', ' aria-hidden="true" focusable="false"')
+  .replace(/<title>.*?<\/title>/, '')
+  .replace('fill="#15171C"', 'fill="currentColor"')
+  .replace('<svg ', '<svg class="logo" ');
+
 // Caminho relativo entre duas páginas (funciona em qualquer servidor ou pasta).
 function href(fromPath, toPath, hash = '') {
   const depth = fromPath.split('/').filter(Boolean).length;
@@ -71,9 +80,7 @@ function header(lang, key, path) {
 <a class="skip" href="#conteudo">${esc(t.skip)}</a>
 <header class="site-header" data-header>
   <div class="wrap header-inner">
-    <a class="brand" href="${href(path, PAGES.home[lang])}" aria-label="Ofício Hospitality">
-      <span class="brand-name">Ofício</span><span class="brand-sub">Hospitality</span>
-    </a>
+    <a class="brand" href="${href(path, PAGES.home[lang])}" aria-label="Ofício Hospitality">${LOGO}</a>
     <nav class="nav" id="nav" aria-label="${lang === 'pt' ? 'Principal' : 'Main'}">
       ${link('services', t.nav.services)}
       ${link('contact', t.nav.contact)}
@@ -110,7 +117,7 @@ function footer(lang, path) {
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="${href(path, PAGES.home[lang])}"><span class="brand-name">Ofício</span><span class="brand-sub">Hospitality</span></a>
+      <a class="brand brand-footer" href="${href(path, PAGES.home[lang])}" aria-label="Ofício Hospitality">${LOGO}</a>
       <p class="footer-sig">${esc(t.signature)}</p>
       <p>${esc(t.footer.line)}</p>
     </div>
@@ -191,6 +198,7 @@ function page({ lang, key, title, description, body, includeFinalCta = true }) {
 <meta name="theme-color" content="#F2F1EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${asset(path, 'img/favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${asset(path, 'img/apple-touch-icon.png')}">
 <link rel="preload" href="${asset(path, 'fonts/cormorant-garamond-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${asset(path, 'fonts/instrument-sans-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset(path, 'css/site.css')}">

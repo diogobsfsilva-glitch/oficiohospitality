@@ -152,9 +152,9 @@ h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-heig
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 .header-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: inline-flex; align-items: baseline; gap: 0.55em; text-decoration: none; color: var(--ink); }
-.brand-name { font-family: var(--serif); font-size: 1.85rem; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
-.brand-sub { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.brand { display: inline-flex; color: var(--ink); text-decoration: none; }
+.brand .logo { height: 52px; width: auto; display: block; }
+.brand-footer .logo { height: 60px; }
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav a:not(.btn) { text-decoration: none; font-size: 0.96rem; font-weight: 500; color: var(--ink); padding-block: 6px; border-bottom: 1px solid transparent; }
 .nav a:not(.btn):hover, .nav a[aria-current="page"] { border-bottom-color: currentColor; }
@@ -404,5 +404,5 @@ h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-heig
   .steps { grid-template-columns: 1fr; }
   .field-row { grid-template-columns: 1fr; }
   .actions .btn { flex: 1 1 100%; }
-  .brand-sub { display: none; }
+  .brand .logo { height: 44px; }
 }
