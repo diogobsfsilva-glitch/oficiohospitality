@@ -305,7 +305,7 @@ export const content = {
       photoMissing: 'Fotografia por enviar',
       bio: [
         'Diogo Fonseca e Silva fundou a Ofício Hospitality para pôr ao serviço de proprietários e investidores aquilo que aprendeu a dirigir hotéis e restaurantes por dentro.',
-        'É atualmente diretor geral de operações de um grupo hoteleiro português de hotéis de luxo, onde responde por recursos humanos, vendas e marketing, revenue management, compras e F&B. Antes foi diretor-geral de vários hotéis e esteve à frente da abertura de três, desde a obra e o recrutamento até as equipas estarem estáveis, nos primeiros meses.',
+        'É atualmente diretor geral de operações de um grupo hoteleiro português de hotéis de luxo, onde responde por recursos humanos, vendas e marketing, revenue management, compras e F&B. Antes foi diretor-geral de vários hotéis e esteve à frente da abertura de vários outros, desde a obra e o recrutamento até as equipas estarem estáveis, nos primeiros meses.',
         'Tem também larga experiência em restauração. Foi proprietário de vários restaurantes, dirigiu uma cadeia de gelatarias em Portugal e deu aulas de controlo de custos de F&B numa escola de hotelaria. Conhece por isso de perto a criação de conceitos e cartas, a organização de sala e cozinha e o controlo de custos.',
         'É formado em gestão hoteleira, tem um MBA pelo INDEG-ISCTE e um curso de avaliação de investimentos imobiliários.',
         'Conhece bem a parte que não aparece nas fotografias: escalas, custos com pessoal, food cost, contas de exploração e a relação entre o operador e o proprietário. Também desenvolve aplicações de inteligência artificial para hotelaria, pensadas para tirar trabalho repetitivo às equipas.',
@@ -840,7 +840,7 @@ export const content = {
       photoMissing: 'Photo to come',
       bio: [
         'Diogo Fonseca e Silva founded Ofício Hospitality to put what he learned running hotels and restaurants from the inside at the service of owners and investors.',
-        'He is currently chief operating officer of a Portuguese luxury hotel group, responsible for human resources, sales and marketing, revenue management, procurement and F&B. Before that he was general manager of several hotels and led the opening of three, from construction and recruitment until the teams had settled in during the first months.',
+        'He is currently chief operating officer of a Portuguese luxury hotel group, responsible for human resources, sales and marketing, revenue management, procurement and F&B. Before that he was general manager of several hotels and led the opening of several more, from construction and recruitment until the teams had settled in during the first months.',
         'He also has extensive restaurant experience. He owned several restaurants, ran a chain of ice-cream shops in Portugal and taught F&B cost control at a hotel school. He knows first-hand how concepts and menus are created, how dining rooms and kitchens are organised and how costs are kept under control.',
         'He holds a degree in hotel management, an MBA from INDEG-ISCTE and a course in real estate investment appraisal.',
         'He knows the side that never shows in the photographs: rotas, payroll costs, food cost, P&Ls and the relationship between operator and owner. He also builds artificial intelligence applications for hospitality, designed to take repetitive work off teams.',
