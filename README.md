@@ -30,7 +30,9 @@ O resultado fica em `dist/`.
 
 ## Publicação
 
-O site está na Vercel (projeto `oficiohospitality`), ligado a este repositório: cada `git push` para `main` gera e publica automaticamente em https://oficiohospitality.vercel.app.
+O site está na Vercel (projeto `oficiohospitality`), ligado a este repositório: cada `git push` para `main` gera e publica automaticamente em https://oficiohospitality.com (também acessível em https://oficiohospitality.vercel.app).
+
+DNS (GoDaddy): registo A `@` para `216.198.79.1` e CNAME `www` para `6fbe6a54795650c4.vercel-dns-017.com`. O `www` redireciona para o domínio sem `www`. Não mexer nos registos MX/TXT do email.
 
 ## Antes de publicar: preencher `config.json`
 
@@ -44,7 +46,7 @@ Enquanto estes campos estiverem vazios, o site mostra-os destacados a amarelo e 
 | `bookingUrl` | Ligação da agenda para marcar chamadas (Calendly, Cal.com, Google Calendar) |
 | `formEndpoint` | Endereço do serviço que recebe o formulário (ex.: Formspree). Se ficar vazio, o formulário abre o email do visitante com a mensagem preenchida. |
 | `company.legalName`, `nif`, `address` | Dados da empresa para a política de privacidade |
-| `siteUrl` | Endereço do site, usado em SEO e partilhas. Está em `https://oficiohospitality.vercel.app`; mudar para o domínio final quando estiver registado e ligado na Vercel. |
+| `siteUrl` | Endereço oficial do site, usado em SEO e partilhas (`https://oficiohospitality.com`). |
 
 ## Outros comandos
 

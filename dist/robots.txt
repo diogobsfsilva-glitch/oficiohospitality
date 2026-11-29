@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oficiohospitality.vercel.app/sitemap.xml
+Sitemap: https://oficiohospitality.com/sitemap.xml
