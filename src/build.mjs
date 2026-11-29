@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { content, PAGES } from './content.mjs';
+import { PHOTOS, SERVICE_PHOTOS } from './images.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PREVIEW = process.argv.includes('--preview');
@@ -54,6 +55,16 @@ const asset = (fromPath, file) => {
   const depth = fromPath.split('/').filter(Boolean).length;
   return (depth ? '../'.repeat(depth) : '') + 'assets/' + file;
 };
+
+// Fotografia responsiva em WebP, com tamanho reservado para não haver saltos ao carregar.
+function photo(fromPath, key, lang, { sizes = '100vw', eager = false, cls = 'photo' } = {}) {
+  const p = PHOTOS[key];
+  if (!p) throw new Error(`Fotografia desconhecida: ${key}`);
+  const [rw, rh] = p.ratio;
+  const src = (w) => asset(fromPath, `img/photos/${key}-${w}.webp`);
+  const big = p.widths[p.widths.length - 1];
+  return `<img class="${cls}" src="${src(p.widths[0])}" srcset="${p.widths.map((w) => `${src(w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${big}" height="${Math.round(big * rh / rw)}" alt="${esc(p.alt[lang])}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+}
 
 const missing = new Set();
 function ph(value, key, t) {
@@ -235,8 +246,9 @@ function homeBody(lang) {
   return (path) => {
     const contactUrl = href(path, PAGES.contact[lang]);
     const svcHref = (anchor) => href(path, PAGES.services[lang], anchor);
-    const audience = (a, variant) => `
+    const audience = (a, variant, img) => `
       <article class="audience audience-${variant} reveal">
+        <div class="audience-photo">${photo(path, img, lang, { sizes: '(max-width: 860px) 100vw, 600px' })}</div>
         <h3>${esc(a.title)}</h3>
         <p>${esc(a.text)}</p>
         <ul>${a.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
@@ -262,12 +274,14 @@ function homeBody(lang) {
   </div>
 </section>
 
+<div class="wrap photo-band reveal">${photo(path, 'lobby', lang, { sizes: '(max-width: 1240px) 100vw, 1160px' })}</div>
+
 <section class="section audiences" aria-labelledby="aud-title">
   <div class="wrap">
     <h2 id="aud-title" class="reveal">${esc(h.audiences.title)}</h2>
     <div class="audience-grid">
-      ${audience(h.audiences.hotels, 'hotels')}
-      ${audience(h.audiences.restaurants, 'restaurants')}
+      ${audience(h.audiences.hotels, 'hotels', 'quarto-lencol')}
+      ${audience(h.audiences.restaurants, 'restaurants', 'mesa-restaurante')}
     </div>
   </div>
 </section>
@@ -329,7 +343,7 @@ function homeBody(lang) {
 function servicesBody(lang) {
   const t = content[lang];
   const s = t.services;
-  return () => `
+  return (path) => `
 <section class="page-head">
   <div class="wrap">
     <h1>${esc(s.h1)}</h1>
@@ -342,10 +356,13 @@ function servicesBody(lang) {
 ${s.items.map((it) => `
 <section class="service" id="${it.id}" aria-labelledby="${it.id}-t">
   <div class="wrap">
-    <div class="service-head reveal">
-      <p class="tags">${it.tags.map((tg) => `<span>${esc(s.tags[tg])}</span>`).join('')}</p>
-      <h2 id="${it.id}-t">${esc(it.title)}</h2>
-      <p class="service-intro">${esc(it.intro)}</p>
+    <div class="service-top">
+      <div class="service-head reveal">
+        <p class="tags">${it.tags.map((tg) => `<span>${esc(s.tags[tg])}</span>`).join('')}</p>
+        <h2 id="${it.id}-t">${esc(it.title)}</h2>
+        <p class="service-intro">${esc(it.intro)}</p>
+      </div>
+      <div class="service-photo reveal">${photo(path, SERVICE_PHOTOS[it.id], lang, { sizes: '(max-width: 860px) 100vw, 520px' })}</div>
     </div>
     <div class="service-grid">
       <div class="service-problems reveal">
@@ -364,7 +381,7 @@ ${s.items.map((it) => `
 function luxuryBody(lang) {
   const L = content[lang].luxury;
   const sections = [L.lqa, L.guest, L.pricing, L.channels, L.more];
-  return () => `
+  return (path) => `
 <section class="page-head">
   <div class="wrap">
     <h1>${esc(L.h1)}</h1>
@@ -374,6 +391,8 @@ function luxuryBody(lang) {
     </nav>
   </div>
 </section>
+
+<div class="wrap photo-band photo-band-lux reveal">${photo(path, 'suite', lang, { sizes: '(max-width: 1240px) 100vw, 1160px' })}</div>
 
 <section class="section lux-problems-section" aria-labelledby="lux-problems-title">
   <div class="wrap">
@@ -400,8 +419,13 @@ function luxuryBody(lang) {
 
 <section class="section lux-section lux-guest" id="${L.guest.id}" aria-labelledby="${L.guest.id}-t">
   <div class="wrap">
-    <h2 id="${L.guest.id}-t" class="reveal">${esc(L.guest.title)}</h2>
-    <p class="lux-text reveal">${esc(L.guest.intro)}</p>
+    <div class="lux-guest-head">
+      <div>
+        <h2 id="${L.guest.id}-t" class="reveal">${esc(L.guest.title)}</h2>
+        <p class="lux-text reveal">${esc(L.guest.intro)}</p>
+      </div>
+      <div class="lux-guest-photo reveal">${photo(path, 'vinho', lang, { sizes: '(max-width: 860px) 100vw, 420px' })}</div>
+    </div>
     <ul class="expect-grid">
       ${L.guest.items.map((x) => `<li class="expect reveal"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('')}
     </ul>

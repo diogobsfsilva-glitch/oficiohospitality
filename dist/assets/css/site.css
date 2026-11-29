@@ -218,7 +218,7 @@ h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-heig
 /* ---------------------------- audiences ---------------------------- */
 .audiences h2 { max-width: 18ch; margin-bottom: clamp(32px, 4vw, 56px); }
 .audience-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; align-items: stretch; }
-.audience { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; }
+.audience { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; overflow: hidden; }
 .audience h3 { font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 500; margin-bottom: 0.4em; }
 .audience > p { max-width: 36ch; }
 .audience ul { margin-top: 0.75rem; display: grid; gap: 0.7rem; }
@@ -319,6 +319,18 @@ h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-heig
   border: 1px solid var(--muted); transform: rotate(45deg);
 }
 .service-includes li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.9em; height: 1px; background: var(--panel-ink); }
+
+/* ---------------------------- fotografias -------------------------- */
+.photo { display: block; width: 100%; height: auto; background: var(--tint); }
+.photo-band { margin-bottom: clamp(8px, 2vw, 24px); }
+.photo-band-lux { margin-top: clamp(32px, 5vw, 64px); }
+.audience { --pad: clamp(28px, 4vw, 56px); }
+.audience-photo { margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) clamp(24px, 3vw, 36px); }
+.audience-restaurants .audience-photo { margin-top: calc(-1 * var(--pad)); }
+.audience-photo .photo { height: clamp(220px, 24vw, 340px); object-fit: cover; }
+.service-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.lux-guest-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
+.lux-guest-photo { max-width: 420px; justify-self: end; width: 100%; }
 
 /* ------------------------------- luxo ------------------------------ */
 .lux-teaser { background: var(--panel); color: var(--panel-ink); }
@@ -432,7 +444,8 @@ h3 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; line-heig
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
 }
 @media (max-width: 860px) {
-  .hero-grid, .svc-grid, .approach-grid, .final-cta-inner, .contact-grid, .audience-grid, .service-grid, .lux-teaser-grid, .lux-split, .more-list, .lux-problems ul { grid-template-columns: 1fr; }
+  .hero-grid, .svc-grid, .approach-grid, .final-cta-inner, .contact-grid, .audience-grid, .service-grid, .lux-teaser-grid, .lux-split, .more-list, .lux-problems ul, .service-top, .lux-guest-head { grid-template-columns: 1fr; }
+  .lux-guest-photo { justify-self: start; max-width: none; }
   .hero-panel { min-height: 300px; }
   .svc-head { position: static; }
   .audience-restaurants { border-left: 1px solid var(--line); border-top: 0; }
