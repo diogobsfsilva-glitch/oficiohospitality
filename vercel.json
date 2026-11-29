@@ -43,6 +43,16 @@
       "source": "/en/experience/",
       "destination": "/en/",
       "permanent": true
+    },
+    {
+      "source": "/luxo/",
+      "destination": "/servicos/luxo/",
+      "permanent": true
+    },
+    {
+      "source": "/en/luxury/",
+      "destination": "/en/services/luxury/",
+      "permanent": true
     }
   ]
 }

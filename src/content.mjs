@@ -4,12 +4,12 @@
 export const PAGES = {
   home:       { pt: '',             en: 'en/' },
   services:   { pt: 'servicos/',    en: 'en/services/' },
-  luxury:     { pt: 'luxo/',        en: 'en/luxury/' },
+  luxury:     { pt: 'servicos/luxo/', en: 'en/services/luxury/' },
   contact:    { pt: 'contacto/',    en: 'en/contact/' },
   privacy:    { pt: 'privacidade/', en: 'en/privacy/' },
 };
 
-const SERVICE_IDS = ['pre-abertura', 'operacao', 'restauracao', 'proprietario', 'lideranca', 'inteligencia-artificial'];
+const SERVICE_IDS = ['pre-abertura', 'operacao', 'restauracao', 'proprietario', 'lideranca', 'inteligencia-artificial', 'luxo'];
 
 export const content = {
   /* ------------------------------------------------------------------ */
@@ -88,7 +88,7 @@ export const content = {
         },
       },
       gallery: 'Onde o serviço acontece',
-      servicesTitle: 'Seis áreas de trabalho',
+      servicesTitle: 'Sete áreas de trabalho',
       servicesText: 'Cada projeto começa num destes pontos. Muitos acabam por cruzar mais do que um.',
       luxury: {
         "title": "Hotelaria e restauração de luxo",
@@ -123,9 +123,9 @@ export const content = {
     /* -------------------------- SERVIÇOS ---------------------------- */
     services: {
       title: 'Serviços | Ofício Hospitality',
-      description: 'Pré-abertura de hotéis, diagnóstico operacional, consultoria de F&B e restauração, representação do proprietário, formação de equipas de liderança e aplicações de IA.',
+      description: 'Pré-abertura de hotéis, diagnóstico operacional, consultoria de F&B e restauração, representação do proprietário, formação de equipas de liderança, aplicações de IA e hotelaria de luxo.',
       h1: 'Serviços',
-      intro: 'Seis áreas, pensadas para hotéis e restaurantes independentes.',
+      intro: 'Sete áreas, pensadas para hotéis e restaurantes independentes.',
       problems: 'Problemas habituais',
       includes: 'O que inclui',
       tags: { hotels: 'Hotéis', restaurants: 'Restaurantes' },
@@ -268,6 +268,22 @@ export const content = {
             'Ferramentas para aprendizagem de standards de serviço',
             'Formação da equipa nas novas ferramentas',
           ],
+        },
+        {
+          id: SERVICE_IDS[6],
+          title: 'Hotelaria e restauração de luxo',
+          short: 'Standards, preço e canais de venda para quem vende excelência.',
+          intro: '',
+          tags: ['hotels', 'restaurants'],
+          problems: [],
+          includes: [
+            'Preparação e acompanhamento de auditorias LQA',
+            'Standards de serviço e formação para o cliente de luxo',
+            'Reconhecimento e histórico de clientes repetentes',
+            'Estratégia de pricing e proteção da tarifa',
+            'Entrada em consórcios, agências e programas de luxo',
+          ],
+          more: 'Ver a área de luxo em detalhe',
         },
       ],
     },
@@ -584,7 +600,7 @@ export const content = {
         },
       },
       gallery: 'Where service happens',
-      servicesTitle: 'Six areas of work',
+      servicesTitle: 'Seven areas of work',
       servicesText: 'Every project starts at one of these points. Many end up crossing more than one.',
       luxury: {
         "title": "Luxury hotels and restaurants",
@@ -618,9 +634,9 @@ export const content = {
 
     services: {
       title: 'Services | Ofício Hospitality',
-      description: 'Hotel pre-opening, operational reviews, F&B and restaurant consulting, owner representation, leadership development and AI applications.',
+      description: 'Hotel pre-opening, operational reviews, F&B and restaurant consulting, owner representation, leadership development, AI applications and luxury hospitality.',
       h1: 'Services',
-      intro: 'Six areas, designed for independent hotels and restaurants.',
+      intro: 'Seven areas, designed for independent hotels and restaurants.',
       problems: 'Common problems',
       includes: 'What it includes',
       tags: { hotels: 'Hotels', restaurants: 'Restaurants' },
@@ -763,6 +779,22 @@ export const content = {
             'Tools for learning service standards',
             'Team training on the new tools',
           ],
+        },
+        {
+          id: SERVICE_IDS[6],
+          title: 'Luxury hotels and restaurants',
+          short: 'Standards, pricing and sales channels for those who sell excellence.',
+          intro: '',
+          tags: ['hotels', 'restaurants'],
+          problems: [],
+          includes: [
+            'Preparing for and following up on LQA audits',
+            'Service standards and training for luxury guests',
+            'Recognising returning guests and keeping their history',
+            'Pricing strategy and rate protection',
+            'Access to luxury consortia, travel advisors and programmes',
+          ],
+          more: 'See the luxury area in detail',
         },
       ],
     },
@@ -1001,3 +1033,10 @@ export const content = {
     },
   },
 };
+
+// O serviço de luxo usa a introdução e os problemas da página de luxo, para não repetir texto.
+for (const l of ['pt', 'en']) {
+  const it = content[l].services.items.find((i) => i.id === 'luxo');
+  it.intro = content[l].luxury.intro;
+  it.problems = content[l].luxury.problems;
+}

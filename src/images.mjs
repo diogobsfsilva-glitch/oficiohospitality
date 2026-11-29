@@ -67,4 +67,5 @@ export const SERVICE_PHOTOS = {
   proprietario: 'reuniao',
   lideranca: 'empregado',
   'inteligencia-artificial': 'rececao-tablet',
+  luxo: 'vinho',
 };

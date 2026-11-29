@@ -89,7 +89,8 @@ const extAttrs = (url) => (isExternal(url) ? ' target="_blank" rel="noopener"' :
 function header(lang, key, path) {
   const t = content[lang];
   const other = lang === 'pt' ? 'en' : 'pt';
-  const link = (k, label) => `<a href="${href(path, PAGES[k][lang])}"${k === key ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  const current = key === 'luxury' ? 'services' : key; // o luxo é uma página dentro de Serviços
+  const link = (k, label) => `<a href="${href(path, PAGES[k][lang])}"${k === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
   const contactUrl = href(path, PAGES.contact[lang]);
   return `
 <a class="skip" href="#conteudo">${esc(t.skip)}</a>
@@ -99,7 +100,6 @@ function header(lang, key, path) {
     <nav class="nav" id="nav" aria-label="${lang === 'pt' ? 'Principal' : 'Main'}">
       ${link('home', t.nav.home)}
       ${link('services', t.nav.services)}
-      ${link('luxury', t.nav.luxury)}
       ${link('contact', t.nav.contact)}
       <a class="lang" href="${href(path, PAGES[key][other])}" hreflang="${content[other].htmlLang}" lang="${content[other].htmlLang}" aria-label="${esc(t.otherLangName)}">${t.otherLangLabel}</a>
       <a class="btn btn-primary btn-sm nav-cta" href="${contactUrl}">${esc(t.cta.contact)}</a>
@@ -143,7 +143,6 @@ function footer(lang, path) {
       <ul class="footer-list">
         <li><a href="${href(path, PAGES.home[lang])}">${esc(t.nav.home)}</a></li>
         <li><a href="${href(path, PAGES.services[lang])}">${esc(t.nav.services)}</a></li>
-        <li><a href="${href(path, PAGES.luxury[lang])}">${esc(t.nav.luxury)}</a></li>
         <li><a href="${href(path, PAGES.contact[lang])}">${esc(t.nav.contact)}</a></li>
       </ul>
     </div>
@@ -380,6 +379,7 @@ ${s.items.map((it) => `
       <div class="service-includes reveal">
         <h3>${esc(s.includes)}</h3>
         <ul>${it.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+        ${it.more ? `<a class="link-arrow" href="${href(path, PAGES.luxury[lang])}">${esc(it.more)}${icon('arrow-right')}</a>` : ''}
       </div>
     </div>
   </div>
@@ -392,6 +392,7 @@ function luxuryBody(lang) {
   return (path) => `
 <section class="page-head">
   <div class="wrap">
+    <a class="back-link" href="${href(path, PAGES.services[lang])}">${icon('arrow-left')}${esc(content[lang].nav.services)}</a>
     <h1>${esc(L.h1)}</h1>
     <p class="lead">${esc(L.intro)}</p>
     <nav class="toc" aria-label="${esc(L.h1)}">
