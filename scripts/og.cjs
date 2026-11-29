@@ -6,8 +6,8 @@ const fs = require('fs');
 const fontDir = path.resolve(__dirname, '../src/assets/fonts');
 const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(fontDir, f)).toString('base64')}`;
 const texts = {
-  pt: 'Consultoria para hotéis e restaurantes que querem operar melhor.',
-  en: 'Advisory for hotels and restaurants that want to run better.',
+  pt: 'Hotéis e restaurantes mais rentáveis, do conceito à operação.',
+  en: 'More profitable hotels and restaurants, from concept to operation.',
 };
 (async () => {
   const b = await chromium.launch();
