@@ -53,7 +53,7 @@ export const content = {
       description: 'Consultoria em hotelaria e restauração conduzida por Diogo Fonseca e Silva: pré-abertura de hotéis, melhoria operacional, F&B, representação do proprietário, formação de liderança e aplicações de IA.',
       hero: {
         title: 'Hotéis e restaurantes mais rentáveis, do conceito à operação.',
-        text: 'Pré-abertura, rentabilidade, F&B e aplicações de IA para proprietários e investidores. Conduzido pessoalmente por Diogo Fonseca e Silva.',
+        text: 'Pré-abertura, rentabilidade, F&B e aplicações de IA para proprietários e investidores.',
         quote: 'Colaboradores bem formados e motivados são o que transforma um espaço numa experiência inesquecível.',
         linkedin: 'Ver perfil no LinkedIn',
       },
@@ -356,7 +356,7 @@ export const content = {
       description: 'Hotel and restaurant advisory led by Diogo Fonseca e Silva: hotel pre-opening, operational improvement, F&B, owner representation, leadership development and AI applications.',
       hero: {
         title: 'More profitable hotels and restaurants, from concept to operation.',
-        text: 'Pre-opening, profitability, F&B and AI applications for owners and investors. Led personally by Diogo Fonseca e Silva.',
+        text: 'Pre-opening, profitability, F&B and AI applications for owners and investors.',
         quote: 'Well-trained, motivated people are what turn a space into an unforgettable experience.',
         linkedin: 'View LinkedIn profile',
       },
