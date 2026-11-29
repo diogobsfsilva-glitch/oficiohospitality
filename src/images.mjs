@@ -33,6 +33,11 @@ export const PHOTOS = {
     alt: { pt: 'Tablet na receção de um hotel, ao lado de uma campainha', en: 'Tablet at a hotel front desk, next to a service bell' },
     source: 'Unsplash', url: 'https://images.unsplash.com/photo-1558959357-685f9c7ace7b',
   },
+  'spa-luxo': {
+    ratio: [13, 15], widths: [700, 1040],
+    alt: { pt: 'Spa de hotel de luxo com camas de massagem, velas e um tanque de água em pedra', en: 'Luxury hotel spa with treatment beds, candles and a stone water pool' },
+    source: 'Imagens do cliente (direitos próprios), tom ajustado', url: '',
+  },
   vinho: {
     ratio: [4, 5], widths: [700, 1200],
     alt: { pt: 'Vinho tinto a ser servido num copo', en: 'Red wine being poured into a glass' },
@@ -72,5 +77,5 @@ export const SERVICE_PHOTOS = {
   proprietario: 'reuniao',
   lideranca: 'empregado',
   'inteligencia-artificial': 'rececao-tablet',
-  luxo: 'vinho',
+  luxo: 'spa-luxo',
 };
