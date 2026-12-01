@@ -41,7 +41,7 @@ export const content = {
 
     finalCta: {
       eyebrow: 'Contacto',
-      labels: { email: 'E-mail', whatsapp: 'WhatsApp', linkedin: 'LinkedIn' },
+      labels: { email: 'E-mail', phone: 'Telefone', whatsapp: 'WhatsApp', linkedin: 'LinkedIn' },
       form: 'Escrever pelo formulário',
       title: 'Tem um projeto em mãos?',
       text: 'Uma primeira conversa, sem compromisso. Costuma chegar para perceber onde está o problema e se faz sentido trabalharmos juntos.',
@@ -578,7 +578,7 @@ export const content = {
 
     finalCta: {
       eyebrow: 'Contact',
-      labels: { email: 'E-mail', whatsapp: 'WhatsApp', linkedin: 'LinkedIn' },
+      labels: { email: 'E-mail', phone: 'Phone', whatsapp: 'WhatsApp', linkedin: 'LinkedIn' },
       form: 'Use the contact form',
       title: 'Working on a project?',
       text: 'A first conversation, with no commitment. It is usually enough to see where the problem lies and whether it makes sense to work together.',

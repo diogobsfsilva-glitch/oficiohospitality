@@ -11,6 +11,8 @@
 /* Hallmark · dismissed 25 · .svc-head p and .footer-quote p are two-sentence ledes, the 28ch floor applies */
 /* Hallmark · dismissed 59 · /servicos/ holds the owner's seven service areas, one section each, and cannot merge them */
 /* Hallmark · dismissed 77 · /contacto/ is the contact page itself: the channels and the form are the whole job */
+/* Hallmark · finish-review: subagent · 7 findings · 6 resolved 1 partial · gap: the gallery keeps six equal frames, the owner's files are 240px wide and cannot be set larger */
+/* Hallmark · dropped Contactos · the footer column repeated the contact band directly above it, gate 69; the phone joins the band */
 /* Hallmark · answered F15 · 64px parts the columns of every section; 40px and 24px are the gaps inside a row (title beside its line) */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -152,24 +154,22 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
 .lux-teaser-list li { font-size: var(--text-xl); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
 .lux-teaser-photo { aspect-ratio: 4 / 5; }
 
-/* Approach: rows. */
-.approach-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: start; }
-.approach-title { max-width: 12ch; }
-.principles { border-top: 1px solid var(--color-rule-strong); }
-.principle { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-xl); padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
-.principle p { color: var(--color-muted); }
+/* Approach: three statements across, set at title size, no rules. */
+.approach-title { margin-bottom: var(--space-2xl); }
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl); }
+.principle h3 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.principle p { color: var(--color-ink-2); }
 
 /* Gallery: six frames with what each shows. */
 .gallery h2 { margin-bottom: var(--space-2xl); }
 .gallery-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
 .gallery-grid .photo { aspect-ratio: 4 / 5; object-fit: cover; }
-.gallery-grid figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); line-height: 1.45; color: var(--color-muted); }
 
 /* Method: a numbered run, the numeral set large. */
 .method-grid h2 { margin-bottom: var(--space-2xl); }
 .steps { counter-reset: step; border-top: 1px solid var(--color-rule-strong); }
-.step { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 6fr); gap: var(--space-xl); align-items: baseline; padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
-.step::before { counter-increment: step; content: counter(step); font-family: var(--font-display); font-size: var(--text-3xl); line-height: 1; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.step { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 6fr); gap: var(--space-xl); align-items: center; padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.step::before { counter-increment: step; content: counter(step); font-family: var(--font-display); font-size: var(--text-display-s); line-height: 1; color: var(--color-muted); font-variant-numeric: tabular-nums; }
 .step h3 { font-size: var(--text-xl); }
 .step p { color: var(--color-muted); }
 
@@ -177,7 +177,7 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
 .final-cta { background: var(--color-paper-2); color: var(--color-ink); padding-block: var(--section-gap-s); }
 .final-cta h2 { max-width: 20ch; }
 .final-cta-text { margin-top: var(--space-md); max-width: 52ch; font-size: var(--text-lead); color: var(--color-ink-2); }
-.contact-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: var(--space-2xl) var(--space-xl); border-top: 1px solid var(--color-rule-strong); }
+.contact-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-block: var(--space-2xl) var(--space-xl); border-top: 1px solid var(--color-rule-strong); }
 .contact-cols > div { padding: var(--space-lg) var(--space-lg) var(--space-xs) 0; }
 .contact-cols > div + div { padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); }
 .contact-cols dt { font-size: var(--text-md); font-weight: var(--body-weight); color: var(--color-muted); margin-bottom: var(--space-xs); }
@@ -219,11 +219,11 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
 .service-intro { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink-2); max-width: 46ch; }
 .service-for { margin-top: var(--space-lg); font-size: var(--text-md); color: var(--color-muted); }
 .service-photo { aspect-ratio: 16 / 10; }
-.service-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); margin-top: var(--space-2xl); }
+.service-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-2xl); }
 .service-problems, .service-includes { border-top: 1px solid var(--color-rule-strong); padding-top: var(--space-md); }
 .service-problems h3, .service-includes h3 { font-size: var(--text-xl); margin-bottom: var(--space-sm); }
 .service-problems li, .service-includes li { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); line-height: 1.5; }
-.service-problems li { color: var(--color-muted); }
+.service-problems li { color: var(--color-ink-2); }
 .service-includes .link-arrow { margin-top: var(--space-lg); }
 
 /* ------------------------------- luxo ------------------------------ */
@@ -238,7 +238,7 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
 .lux-text { color: var(--color-muted); max-width: 58ch; }
 .lux-text + .lux-text { margin-top: var(--space-md); }
 .lux-note { margin-top: var(--space-lg); padding-top: var(--space-md); color: var(--color-muted); font-size: var(--text-md); }
-.lux-guest-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+.lux-guest-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; }
 .lux-guest-head h2 { margin-bottom: var(--space-lg); }
 .lux-guest-photo { aspect-ratio: 4 / 5; }
 .expect-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-2xl); border-top: 1px solid var(--color-rule-strong); }
@@ -326,7 +326,7 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
 .about-contacts .icon { color: var(--color-accent); }
 .about-more { border-top: 1px solid var(--color-rule); }
 .about-bio { columns: 2; column-gap: var(--space-2xl); }
-.about-bio p { break-inside: avoid; color: var(--color-ink-2); }
+.about-bio p { break-inside: avoid; color: var(--color-ink); }
 .about-bio p + p { margin-top: var(--space-lg); }
 
 /* ---------------------------- reveal motion ------------------------ */
@@ -337,6 +337,8 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
 
 /* ----------------------------- responsive -------------------------- */
 @media (max-width: 64rem) {
+  .contact-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-cols > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .expect-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .expect:not(:nth-child(4n + 1)) { padding-left: 0; border-left: 0; }
   .expect:nth-child(even) { padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); }
@@ -355,7 +357,8 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
   .about { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
   .about-photo { width: min(100%, 420px); height: auto; aspect-ratio: 2 / 3; }
   .about-bio { columns: 1; }
-  .svc-list a, .principle, .more-list > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .svc-list a, .more-list > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .principles { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .step { grid-template-columns: var(--space-2xl) minmax(0, 1fr); gap: var(--space-xs) var(--space-md); }
   .step p { grid-column: 2; }
   .contact-cols { grid-template-columns: minmax(0, 1fr); }

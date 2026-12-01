@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Feature Stack",
+  "theme": "brand",
+  "genre": "editorial",
+  "axes": "dark/roman-serif/warm",
+  "hero": "Settled (/, /sobre), Banner (inner pages)",
+  "nav": "edge-aligned",
+  "footer": "statement",
+  "imagery": "owner photographs 14, no library",
+  "photos": [],
+  "entry": "hero-photo",
+  "sections": [
+   "hero",
+   "audiences split",
+   "services index with sticky head",
+   "luxury band split",
+   "approach three across",
+   "gallery six frames",
+   "method numbered rows",
+   "contact band",
+   "footer statement"
+  ],
+  "signature": "the owner restaurant at night beside the promise",
+  "waived": [],
+  "fingerprint": "dark warm paper, Spectral only, gold signal, hairline rows",
+  "prompt": "consultancy site for hotel and restaurant owners and investors; get them to make contact",
+  "date": "2026-12-01"
+ }
+]

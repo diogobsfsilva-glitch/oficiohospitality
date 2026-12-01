@@ -123,6 +123,7 @@ function finalCta(lang, path) {
     <p class="final-cta-text reveal">${esc(c.text)}</p>
     <dl class="contact-cols reveal">
       <div><dt>${esc(c.labels.email)}</dt><dd>${config.email ? `<a href="mailto:${esc(config.email)}">${esc(config.email)}</a>` : ph('', 'email', t)}</dd></div>
+      <div><dt>${esc(c.labels.phone)}</dt><dd>${config.phone ? `<a href="tel:${esc(config.phone.replace(/\s/g, ''))}">${esc(config.phone)}</a>` : ph('', 'phone', t)}</dd></div>
       <div><dt>${esc(c.labels.whatsapp)}</dt><dd>${config.whatsapp ? `<a href="${whatsappHref(t)}" target="_blank" rel="noopener">${esc(whatsappDisplay())}</a>` : ph('', 'whatsapp', t)}</dd></div>
       <div><dt>${esc(c.labels.linkedin)}</dt><dd><a href="${esc(config.linkedin)}" target="_blank" rel="noopener">in/diogo-fonseca-e-silva</a></dd></div>
     </dl>
@@ -131,7 +132,7 @@ function finalCta(lang, path) {
 </section>`;
 }
 
-function footer(lang, path) {
+function footer(lang, path, withContacts = false) {
   const t = content[lang];
   return `
 <footer class="site-footer">
@@ -151,14 +152,14 @@ function footer(lang, path) {
         <li><a href="${href(path, PAGES.contact[lang])}">${esc(t.nav.contact)}</a></li>
       </ul>
     </div>
-    <div>
+    ${withContacts ? `    <div>
       <h2 class="footer-h">${esc(t.footer.contacts)}</h2>
       <ul class="footer-list">
         <li>${config.email ? `<a href="mailto:${esc(config.email)}">${esc(config.email)}</a>` : ph('', 'email', t)}</li>
         <li>${config.phone ? `<a href="tel:${esc(config.phone.replace(/\s/g, ''))}">${esc(config.phone)}</a>` : ph('', 'phone', t)}</li>
         <li><a href="${esc(config.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul>
-    </div>
+    </div>` : ''}
   </div>
   <div class="container footer-base">
     <p>© ${YEAR} Ofício Hospitality. ${esc(t.footer.rights)}</p>
@@ -234,7 +235,7 @@ ${header(lang, key, path)}
 ${body(path)}
 ${includeFinalCta ? finalCta(lang, path) : ''}
 </main>
-${footer(lang, path)}
+${footer(lang, path, !includeFinalCta)}
 <script src="${versioned(path, 'js/site.js')}" defer></script>
 </body>
 </html>
@@ -332,7 +333,7 @@ function homeBody(lang) {
   <div class="container">
     <h2 id="gallery-title" class="reveal">${esc(h.gallery)}</h2>
     <ul class="gallery-grid">
-      ${GALLERY.map((k) => `<li class="reveal"><figure>${photo(path, k, lang, { sizes: '(max-width: 640px) 50vw, (max-width: 960px) 33vw, 200px' })}<figcaption>${esc(PHOTOS[k].alt[lang])}</figcaption></figure></li>`).join('')}
+      ${GALLERY.map((k) => `<li class="reveal">${photo(path, k, lang, { sizes: '(max-width: 640px) 50vw, (max-width: 960px) 33vw, 200px' })}</li>`).join('')}
     </ul>
   </div>
 </section>
