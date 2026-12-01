@@ -3,14 +3,14 @@
 // A origem fica registada aqui para referência.
 
 export const PHOTOS = {
-  'quarto-hotel': {
-    ratio: [16, 10], widths: [800, 1058],
-    alt: { pt: 'Quarto de hotel de luxo ao pôr do sol, com banheira junto à janela e vista para o mar', en: 'Luxury hotel room at sunset, with a bathtub by the window and a sea view' },
+  'hero-restaurante': {
+    ratio: [1231, 1339], widths: [800, 1231],
+    alt: { pt: 'Sala de restaurante com candeeiros de globos, uma árvore, o bar ao fundo e mesas postas', en: 'Restaurant dining room with globe chandeliers, a tree, the bar behind and set tables' },
     source: 'Imagens do cliente (direitos próprios)', url: '',
   },
-  'sala-restaurante': {
-    ratio: [16, 10], widths: [800, 1231],
-    alt: { pt: 'Sala de restaurante com candeeiros de globos, bar ao fundo e mesas postas', en: 'Restaurant dining room with globe chandeliers, a bar behind and set tables' },
+  'quarto-hotel-retrato': {
+    ratio: [4, 5], widths: [700, 1058],
+    alt: { pt: 'Quarto de hotel de luxo ao pôr do sol, com banheira junto à janela e vista para o mar', en: 'Luxury hotel room at sunset, with a bathtub by the window and a sea view' },
     source: 'Imagens do cliente (direitos próprios)', url: '',
   },
   'pre-abertura-planta': {

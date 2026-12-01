@@ -134,6 +134,7 @@ export const content = {
       problems: 'Problemas habituais',
       includes: 'O que inclui',
       tags: { hotels: 'Hotéis', restaurants: 'Restaurantes' },
+      forLabel: 'Para', and: 'e',
       items: [
         {
           id: SERVICE_IDS[0],
@@ -668,6 +669,7 @@ export const content = {
       problems: 'Common problems',
       includes: 'What it includes',
       tags: { hotels: 'Hotels', restaurants: 'Restaurants' },
+      forLabel: 'For', and: 'and',
       items: [
         {
           id: SERVICE_IDS[0],
