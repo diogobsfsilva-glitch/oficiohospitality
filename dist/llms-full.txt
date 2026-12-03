@@ -1,6 +1,6 @@
 # Ofício Hospitality: texto completo
 
-> Consultoria em hotelaria e restauração para proprietários e investidores de hotéis e restaurantes em Portugal. Fonte: https://oficiohospitality.com/
+> Consultoria em hotelaria e restauração para proprietários e investidores de hotéis e restaurantes, em Portugal e no estrangeiro. Fonte: https://oficiohospitality.com/
 
 ## Hotéis e restaurantes mais rentáveis, do conceito à operação.
 
@@ -320,6 +320,52 @@ Muitos destes clientes reservam através de um agente ou de um programa em que j
 2. **Diagnóstico e proposta**: Visita, análise de dados e uma proposta com âmbito, prazos e honorários definidos.
 3. **Execução**: Trabalhamos no terreno com a sua equipa, com pontos de situação regulares.
 4. **Passagem**: Procedimentos, indicadores e uma equipa preparada para continuar de forma autónoma.
+
+## Perguntas frequentes
+
+### Com que tipo de clientes trabalham?
+
+Com proprietários e investidores de hotéis e restaurantes, sobretudo independentes: quem vai abrir, quem quer reposicionar e quem já tem o negócio a funcionar mas com margens abaixo do esperado.
+
+### Em que fase do projeto faz sentido falar connosco?
+
+Em qualquer uma: na ideia ou no estudo, em obra ou pré-abertura, ou com o hotel ou restaurante já em operação. O que se decide antes de abrir é o que mais custa corrigir depois.
+
+### Como começa um trabalho?
+
+Com uma conversa de trinta minutos, sem compromisso, para perceber o projeto e as prioridades. Se fizer sentido, seguem-se uma visita, a análise dos dados e uma proposta escrita.
+
+### Como são definidos os honorários?
+
+Trabalhamos por projeto ou por avença mensal, conforme o trabalho. Em qualquer dos casos, o âmbito, os prazos e os honorários ficam definidos por escrito na proposta, antes de começar.
+
+### Quanto tempo dura um projeto?
+
+Depende do âmbito de cada trabalho. A duração fica definida na proposta, com os pontos de situação previstos.
+
+### Trabalham fora de Lisboa?
+
+Sim. Trabalhamos em todo o país e no estrangeiro.
+
+### Substituem a nossa equipa de direção?
+
+Não. Trabalhamos no terreno com a sua equipa e, no fim, deixamos procedimentos, indicadores e pessoas preparadas para continuar. Em fases de transição podemos assumir a direção interina do hotel.
+
+### Podem ajudar a escolher um operador ou uma marca?
+
+Sim. Faz parte da representação do proprietário: comparar operadores, marcas e afiliações, rever orçamentos e investimentos, e acompanhar a performance do ativo do lado de quem investe.
+
+### Preparam hotéis para auditorias LQA?
+
+Sim. Fazemos o diagnóstico face aos standards antes da auditoria, os manuais por departamento, a formação, auditorias internas e cliente mistério, e acompanhamos a pontuação. Preparamos também para os standards da Forbes Travel Guide.
+
+### Que aplicações de IA desenvolvem?
+
+Ferramentas feitas a partir dos processos do seu hotel ou restaurante: assistentes para pedidos e emails, dashboards e relatórios automáticos, e ferramentas para ensinar standards de serviço. A formação da equipa está incluída.
+
+### A informação do nosso negócio fica confidencial?
+
+Sim. Tratamos toda a informação com confidencialidade e assinamos acordos de confidencialidade (NDA).
 
 ## Quem somos: Diogo Fonseca e Silva
 

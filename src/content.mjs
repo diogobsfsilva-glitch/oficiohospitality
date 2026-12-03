@@ -114,6 +114,22 @@ export const content = {
           { title: 'Com números', text: 'Medimos antes e depois. Se o indicador não se mexe, revemos a medida.' },
         ],
       },
+      faq: {
+        title: 'Perguntas frequentes',
+        items: [
+          { q: 'Com que tipo de clientes trabalham?', a: 'Com proprietários e investidores de hotéis e restaurantes, sobretudo independentes: quem vai abrir, quem quer reposicionar e quem já tem o negócio a funcionar mas com margens abaixo do esperado.' },
+          { q: 'Em que fase do projeto faz sentido falar connosco?', a: 'Em qualquer uma: na ideia ou no estudo, em obra ou pré-abertura, ou com o hotel ou restaurante já em operação. O que se decide antes de abrir é o que mais custa corrigir depois.' },
+          { q: 'Como começa um trabalho?', a: 'Com uma conversa de trinta minutos, sem compromisso, para perceber o projeto e as prioridades. Se fizer sentido, seguem-se uma visita, a análise dos dados e uma proposta escrita.' },
+          { q: 'Como são definidos os honorários?', a: 'Trabalhamos por projeto ou por avença mensal, conforme o trabalho. Em qualquer dos casos, o âmbito, os prazos e os honorários ficam definidos por escrito na proposta, antes de começar.' },
+          { q: 'Quanto tempo dura um projeto?', a: 'Depende do âmbito de cada trabalho. A duração fica definida na proposta, com os pontos de situação previstos.' },
+          { q: 'Trabalham fora de Lisboa?', a: 'Sim. Trabalhamos em todo o país e no estrangeiro.' },
+          { q: 'Substituem a nossa equipa de direção?', a: 'Não. Trabalhamos no terreno com a sua equipa e, no fim, deixamos procedimentos, indicadores e pessoas preparadas para continuar. Em fases de transição podemos assumir a direção interina do hotel.' },
+          { q: 'Podem ajudar a escolher um operador ou uma marca?', a: 'Sim. Faz parte da representação do proprietário: comparar operadores, marcas e afiliações, rever orçamentos e investimentos, e acompanhar a performance do ativo do lado de quem investe.' },
+          { q: 'Preparam hotéis para auditorias LQA?', a: 'Sim. Fazemos o diagnóstico face aos standards antes da auditoria, os manuais por departamento, a formação, auditorias internas e cliente mistério, e acompanhamos a pontuação. Preparamos também para os standards da Forbes Travel Guide.' },
+          { q: 'Que aplicações de IA desenvolvem?', a: 'Ferramentas feitas a partir dos processos do seu hotel ou restaurante: assistentes para pedidos e emails, dashboards e relatórios automáticos, e ferramentas para ensinar standards de serviço. A formação da equipa está incluída.' },
+          { q: 'A informação do nosso negócio fica confidencial?', a: 'Sim. Tratamos toda a informação com confidencialidade e assinamos acordos de confidencialidade (NDA).' },
+        ],
+      },
       method: {
         title: 'Como trabalhamos',
         steps: [
@@ -648,6 +664,22 @@ export const content = {
           { title: 'On the investor’s side', text: 'Every recommendation states what it costs and what it is expected to return. The decision is always the owner\'s.' },
           { title: 'On site', text: 'We spend time on the building site, in the kitchen and at the front desk, because reports rarely show what is going wrong.' },
           { title: 'In numbers', text: 'We measure before and after. If the indicator doesn\'t move, we revisit the measure.' },
+        ],
+      },
+      faq: {
+        title: 'Frequently asked questions',
+        items: [
+          { q: 'What kind of clients do you work with?', a: 'Owners and investors of hotels and restaurants, mostly independent ones: those about to open, those repositioning, and those whose business is running but with margins below expectations.' },
+          { q: 'At what stage of a project should we talk to you?', a: 'At any stage: the idea or the study, construction or pre-opening, or with the hotel or restaurant already operating. What is decided before opening is what costs most to fix later.' },
+          { q: 'How does an engagement start?', a: 'With a thirty-minute conversation, with no commitment, to understand the project and its priorities. If it makes sense, a visit, a review of the data and a written proposal follow.' },
+          { q: 'How are fees set?', a: 'We work per project or on a monthly retainer, depending on the work. Either way, the scope, timelines and fees are set out in writing in the proposal before we start.' },
+          { q: 'How long does a project take?', a: 'It depends on the scope of each engagement. The duration is set out in the proposal, along with the planned progress reviews.' },
+          { q: 'Do you work outside Lisbon?', a: 'Yes. We work across Portugal and abroad.' },
+          { q: 'Do you replace our management team?', a: 'No. We work on site with your team and, at the end, leave procedures, KPIs and people ready to carry on. During a transition we can take on interim management of the hotel.' },
+          { q: 'Can you help us choose an operator or a brand?', a: 'Yes. It is part of owner representation: comparing operators, brands and affiliations, reviewing budgets and investments, and monitoring the asset\'s performance on the investor\'s side.' },
+          { q: 'Do you prepare hotels for LQA audits?', a: 'Yes. We assess the hotel against the standards before the audit, write the manuals for each department, train the teams, run internal audits and mystery guests, and follow the score. We also prepare hotels for Forbes Travel Guide standards.' },
+          { q: 'What AI applications do you build?', a: 'Tools built around the processes of your hotel or restaurant: assistants for requests and emails, automated dashboards and reports, and tools for teaching service standards. Team training is included.' },
+          { q: 'Will our business information be kept confidential?', a: 'Yes. We treat all information as confidential and sign non-disclosure agreements (NDAs).' },
         ],
       },
       method: {

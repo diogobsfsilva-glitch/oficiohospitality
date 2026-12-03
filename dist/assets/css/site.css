@@ -175,6 +175,20 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
 .step h3 { font-size: var(--text-xl); }
 .step p { color: var(--color-muted); }
 
+/* Questions: a head beside disclosures parted by hairlines. */
+.faq { border-top: 1px solid var(--color-rule); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: start; }
+.faq-grid h2 { position: sticky; top: calc(var(--nav-height) + var(--space-xl)); max-width: 10ch; }
+.faq-list { border-top: 1px solid var(--color-rule-strong); }
+.faq-list details { border-bottom: 1px solid var(--color-rule); }
+.faq-list summary { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-lg); padding-block: var(--space-lg); font-size: var(--text-xl); line-height: 1.35; cursor: pointer; list-style: none; transition: color var(--dur-short) var(--ease-out); }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; flex: none; font-size: var(--text-2xl); line-height: 1; color: var(--color-accent); }
+.faq-list details[open] summary::after { content: "\2212"; }
+.faq-list summary:hover { color: var(--color-accent); }
+.faq-list summary:active { color: var(--color-accent-2); }
+.faq-list details p { padding-bottom: var(--space-lg); max-width: 62ch; color: var(--color-ink-2); }
+
 /* ---------------------------- the close ---------------------------- */
 .final-cta { background: var(--color-paper-2); color: var(--color-ink); padding-block: var(--section-gap-s); }
 .final-cta h2 { max-width: 20ch; }
@@ -348,6 +362,8 @@ a:not([class]):active, .footer-list a:active, .toc a:active, .nav a:active { col
 }
 @media (max-width: 60rem) {
   .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
+  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .faq-grid h2 { position: static; max-width: none; }
   .hero-grid, .svc-grid, .approach-grid, .contact-grid, .audience-grid, .service-grid, .lux-teaser-grid, .lux-split, .more-list, .lux-problems ul, .service-layout, .service-alt .service-layout, .lux-guest-head, .about-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { gap: var(--space-xl); }
   .hero-photo { height: auto; min-height: 0; aspect-ratio: 16 / 10; order: -1; }

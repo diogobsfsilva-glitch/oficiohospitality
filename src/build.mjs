@@ -199,7 +199,7 @@ function jsonLd(lang, key) {
     image: `${SITE}/assets/img/og-${lang}.png`,
     description: t.home.description,
     slogan: t.home.hero.quote,
-    areaServed: { '@type': 'Country', name: 'Portugal' },
+    areaServed: [{ '@type': 'Country', name: 'Portugal' }, { '@type': 'Place', name: pt ? 'Estrangeiro' : 'Abroad' }],
     availableLanguage: ['pt-PT', 'en'],
     address: street ? { '@type': 'PostalAddress', streetAddress: street, postalCode: postal, addressLocality: locality, addressCountry: 'PT' } : undefined,
     email: config.email || undefined,
@@ -234,7 +234,8 @@ function jsonLd(lang, key) {
   };
   const page = (type, extra = {}) => ({ '@type': type, '@id': `${url(key)}#page`, url: url(key), name: t[key === 'home' ? 'home' : key]?.title, inLanguage: t.htmlLang, isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#site`, name: config.brand, url: `${SITE}/` }, about: { '@id': ORG }, ...extra });
   let graph;
-  if (key === 'home') graph = [page('WebPage'), org, person];
+  const faq = { '@type': 'FAQPage', '@id': `${url('home')}#faq`, inLanguage: t.htmlLang, mainEntity: t.home.faq.items.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) };
+  if (key === 'home') graph = [page('WebPage'), org, person, faq];
   else if (key === 'services') graph = [page('CollectionPage', { mainEntity: { '@type': 'ItemList', itemListElement: t.services.items.map((it, n) => ({ '@type': 'ListItem', position: n + 1, item: service(it) })) } }), org];
   else if (key === 'luxury') {
     const L = t.luxury;
@@ -400,6 +401,15 @@ function homeBody(lang) {
     <ol class="steps">
       ${h.method.steps.map((st) => `<li class="step reveal"><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></li>`).join('')}
     </ol>
+  </div>
+</section>
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <h2 id="faq-title" class="reveal">${esc(h.faq.title)}</h2>
+    <div class="faq-list">
+      ${h.faq.items.map((x) => `<details class="reveal"><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}
+    </div>
   </div>
 </section>
 `;
@@ -700,7 +710,7 @@ function llmsTxt() {
   const L = t.luxury;
   return `# ${config.brand}
 
-> Consultoria em hotelaria e restauração para proprietários e investidores de hotéis e restaurantes em Portugal. Fundada por ${config.person}. Site em português e inglês.
+> Consultoria em hotelaria e restauração para proprietários e investidores de hotéis e restaurantes, em Portugal e no estrangeiro. Fundada por ${config.person}. Site em português e inglês.
 
 ${t.home.hero.title} ${t.home.hero.text}
 
@@ -725,6 +735,10 @@ ${[L.lqa, L.guest, L.pricing, L.channels, L.more].map((x) => `- [${x.title}](${u
 ## Como trabalhamos
 
 ${t.home.method.steps.map((st, n) => `${n + 1}. ${st.title}: ${st.text}`).join('\n')}
+
+## Perguntas frequentes
+
+${t.home.faq.items.map((x) => `- **${x.q}** ${x.a}`).join('\n')}
 
 ## Contacto
 
@@ -753,7 +767,7 @@ function llmsFull() {
   const L = t.luxury;
   const list = (a) => a.map((x) => `- ${x}`).join('\n');
   const out = [];
-  out.push(`# ${config.brand}: texto completo\n\n> Consultoria em hotelaria e restauração para proprietários e investidores de hotéis e restaurantes em Portugal. Fonte: ${SITE}/`);
+  out.push(`# ${config.brand}: texto completo\n\n> Consultoria em hotelaria e restauração para proprietários e investidores de hotéis e restaurantes, em Portugal e no estrangeiro. Fonte: ${SITE}/`);
   out.push(`## ${t.home.hero.title}\n\n${t.home.hero.text}\n\n«${t.home.hero.quote}»`);
   const aud = t.home.audiences;
   out.push(`## ${aud.title}\n\n### ${aud.hotels.title}\n\n${aud.hotels.text}\n\n${list(aud.hotels.items)}\n\n### ${aud.restaurants.title}\n\n${aud.restaurants.text}\n\n${list(aud.restaurants.items)}`);
@@ -769,6 +783,7 @@ function llmsFull() {
   out.push(`### ${L.more.title}\n\n${L.more.items.map((x) => `- **${x.t}**: ${x.d}`).join('\n')}`);
   out.push(`## ${t.home.approach.title}\n\n${t.home.approach.principles.map((p) => `- **${p.title}**: ${p.text}`).join('\n')}`);
   out.push(`## ${t.home.method.title}\n\n${t.home.method.steps.map((st, n) => `${n + 1}. **${st.title}**: ${st.text}`).join('\n')}`);
+  out.push(`## ${t.home.faq.title}\n\n${t.home.faq.items.map((x) => `### ${x.q}\n\n${x.a}`).join('\n\n')}`);
   out.push(`## Quem somos: ${config.person}\n\n${t.about.role}\n\n${t.about.bio.join('\n\n')}`);
   out.push(`## Contacto\n\n${t.finalCta.text}\n\n- Email: ${config.email}\n- Telefone e WhatsApp: ${config.phone}\n- LinkedIn: ${config.linkedin}\n- Página de contacto: ${SITE}/${PAGES.contact.pt}\n- Empresa: ${config.company.legalName}, NIF ${config.company.nif}, ${config.company.address}`);
   return out.join('\n\n') + '\n';
