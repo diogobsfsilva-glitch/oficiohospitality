@@ -168,27 +168,83 @@ function footer(lang, path, withContacts = false) {
 </footer>`;
 }
 
-function jsonLd(lang) {
+// Dados estruturados (schema.org) por página, ligados entre si por @id.
+function jsonLd(lang, key) {
   const t = content[lang];
-  const data = {
-    '@context': 'https://schema.org',
+  const pt = lang === 'pt';
+  const url = (k, hash = '') => `${SITE}/${PAGES[k][lang]}${hash ? `#${hash}` : ''}`;
+  const ORG = `${SITE}/#org`;
+  const PERSON = `${SITE}/#diogo`;
+  const [street, rest] = (() => { const a = (config.company?.address || '').split(','); return [a.slice(0, 2).join(',').trim(), a.slice(2).join(',').trim()]; })();
+  const postal = (rest.match(/\d{4}-\d{3}/) || [''])[0];
+  const locality = rest.replace(postal, '').trim();
+  const service = (it) => ({
+    '@type': 'Service',
+    '@id': url('services', it.id),
+    name: it.title,
+    description: it.intro,
+    serviceType: it.title,
+    url: it.id === 'luxo' ? url('luxury') : url('services', it.id),
+    provider: { '@id': ORG },
+    areaServed: { '@type': 'Country', name: 'Portugal' },
+  });
+  const org = {
     '@type': 'ProfessionalService',
+    '@id': ORG,
     name: config.brand,
-    url: `${SITE}/${PAGES.home[lang]}`,
+    legalName: config.company?.legalName,
+    vatID: config.company?.nif ? `PT${config.company.nif}` : undefined,
+    url: `${SITE}/`,
+    logo: `${SITE}/assets/img/logo.png`,
+    image: `${SITE}/assets/img/og-${lang}.png`,
     description: t.home.description,
-    areaServed: 'PT',
-    knowsLanguage: ['pt', 'en', 'fr'],
-    founder: {
-      '@type': 'Person',
-      name: config.person,
-      sameAs: [config.linkedin],
-      jobTitle: lang === 'pt' ? 'Consultor em hotelaria e restauração' : 'Hospitality and restaurant consultant',
-    },
-    serviceType: t.services.items.map((s) => s.title),
+    slogan: t.home.hero.quote,
+    areaServed: { '@type': 'Country', name: 'Portugal' },
+    availableLanguage: ['pt-PT', 'en'],
+    address: street ? { '@type': 'PostalAddress', streetAddress: street, postalCode: postal, addressLocality: locality, addressCountry: 'PT' } : undefined,
+    email: config.email || undefined,
+    telephone: config.phone || undefined,
+    contactPoint: { '@type': 'ContactPoint', contactType: pt ? 'pedidos de proposta' : 'enquiries', email: config.email, telephone: config.phone, availableLanguage: ['pt-PT', 'en'] },
+    founder: { '@id': PERSON },
+    sameAs: [config.linkedin],
+    knowsAbout: t.services.items.map((it) => it.title),
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: t.services.h1, itemListElement: t.services.items.map((it) => ({ '@type': 'Offer', itemOffered: { '@id': url('services', it.id) } })) },
   };
-  if (config.email) data.email = config.email;
-  if (config.phone) data.telephone = config.phone;
-  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  const A = t.about;
+  const person = {
+    '@type': 'Person',
+    '@id': PERSON,
+    name: config.person,
+    jobTitle: A.role,
+    description: A.bio.slice(0, 4).join(' '),
+    image: PHOTOS.diogo ? `${SITE}/assets/img/photos/diogo-1200.webp` : undefined,
+    url: url('about'),
+    worksFor: { '@id': ORG },
+    sameAs: [config.linkedin],
+    alumniOf: { '@type': 'EducationalOrganization', name: 'INDEG-ISCTE Executive Education' },
+    hasCredential: [
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: pt ? 'licenciatura' : 'degree', name: pt ? 'Gestão hoteleira' : 'Hotel management' },
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: 'MBA', recognizedBy: { '@type': 'EducationalOrganization', name: 'INDEG-ISCTE Executive Education' } },
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: pt ? 'curso executivo' : 'executive course', name: pt ? 'Avaliação de investimentos imobiliários' : 'Real estate investment appraisal', recognizedBy: { '@type': 'EducationalOrganization', name: 'INDEG-ISCTE Executive Education' } },
+    ],
+    knowsAbout: pt
+      ? ['Direção de operações hoteleiras', 'Hotelaria de luxo', 'Pré-abertura e abertura de hotéis', 'Restauração e F&B', 'Controlo de custos de F&B', 'Revenue management', 'Recursos humanos', 'Aplicações de inteligência artificial para hotelaria']
+      : ['Hotel operations management', 'Luxury hospitality', 'Hotel pre-opening and opening', 'Restaurants and F&B', 'F&B cost control', 'Revenue management', 'Human resources', 'Artificial intelligence applications for hospitality'],
+    knowsLanguage: ['pt', 'en', 'fr'],
+  };
+  const page = (type, extra = {}) => ({ '@type': type, '@id': `${url(key)}#page`, url: url(key), name: t[key === 'home' ? 'home' : key]?.title, inLanguage: t.htmlLang, isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#site`, name: config.brand, url: `${SITE}/` }, about: { '@id': ORG }, ...extra });
+  let graph;
+  if (key === 'home') graph = [page('WebPage'), org, person];
+  else if (key === 'services') graph = [page('CollectionPage', { mainEntity: { '@type': 'ItemList', itemListElement: t.services.items.map((it, n) => ({ '@type': 'ListItem', position: n + 1, item: service(it) })) } }), org];
+  else if (key === 'luxury') {
+    const L = t.luxury;
+    const it = t.services.items.find((x) => x.id === 'luxo');
+    graph = [page('WebPage', { mainEntity: { ...service(it), description: L.intro, hasOfferCatalog: { '@type': 'OfferCatalog', name: L.h1, itemListElement: [L.lqa, L.guest, L.pricing, L.channels, L.more].map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.title } })) } } }), org];
+  } else if (key === 'about') graph = [page('ProfilePage', { mainEntity: { '@id': PERSON } }), person, org];
+  else if (key === 'contact') graph = [page('ContactPage', { mainEntity: { '@id': ORG } }), org];
+  else graph = [page('WebPage')];
+  const clean = (o) => JSON.parse(JSON.stringify(o));
+  return `<script type="application/ld+json">${JSON.stringify(clean({ '@context': 'https://schema.org', '@graph': graph })).replace(/</g, '\\u003c')}</script>`;
 }
 
 function page({ lang, key, title, description, body, includeFinalCta = true }) {
@@ -227,7 +283,7 @@ function page({ lang, key, title, description, body, includeFinalCta = true }) {
 <link rel="preload" href="${asset(path, 'fonts/spectral-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${versioned(path, 'css/site.css')}">
 <script>document.documentElement.classList.add('js')</script>
-${key === 'home' ? jsonLd(lang) : ''}
+${jsonLd(lang, key)}
 </head>
 <body>
 ${header(lang, key, path)}
@@ -635,6 +691,89 @@ cpSync(join(ROOT, 'src/assets'), join(OUT, 'assets'), {
     (m, f) => `@import url("./${f}?v=${fingerprint(`css/${f}`)}");`));
 }
 
+/* ---------------------- texto para assistentes de IA ---------------------- */
+// llms.txt: resumo em Markdown simples do que a empresa faz, com ligações (https://llmstxt.org).
+function llmsTxt() {
+  const t = content.pt;
+  const e = content.en;
+  const u = (k, lang = 'pt', hash = '') => `${SITE}/${PAGES[k][lang]}${hash ? `#${hash}` : ''}`;
+  const L = t.luxury;
+  return `# ${config.brand}
+
+> Consultoria em hotelaria e restauração para proprietários e investidores de hotéis e restaurantes em Portugal. Fundada por ${config.person}. Site em português e inglês.
+
+${t.home.hero.title} ${t.home.hero.text}
+
+- Empresa: ${config.company.legalName}, NIF ${config.company.nif}, ${config.company.address}
+- Contacto: ${config.email}; telefone e WhatsApp ${config.phone}
+- Fundador: ${config.person} (${config.linkedin})
+- Idiomas de trabalho: português, inglês e francês
+
+## Serviços
+
+${t.services.items.map((it) => `- [${it.title}](${it.id === 'luxo' ? u('luxury') : u('services', 'pt', it.id)}): ${it.short} ${it.intro}`).join('\n')}
+
+## Hotelaria e restauração de luxo
+
+- [${L.h1}](${u('luxury')}): ${L.intro}
+${[L.lqa, L.guest, L.pricing, L.channels, L.more].map((x) => `- [${x.title}](${u('luxury', 'pt', x.id)})`).join('\n')}
+
+## Quem somos
+
+- [${config.person}](${u('about')}): ${t.about.bio.slice(0, 4).join(' ')}
+
+## Como trabalhamos
+
+${t.home.method.steps.map((st, n) => `${n + 1}. ${st.title}: ${st.text}`).join('\n')}
+
+## Contacto
+
+- [Página de contacto](${u('contact')}): ${t.contact.intro}
+- Email: ${config.email}
+- Telefone e WhatsApp: ${config.phone}
+- LinkedIn: ${config.linkedin}
+
+## English
+
+- [Home](${u('home', 'en')}): ${e.home.description}
+- [Services](${u('services', 'en')}): ${e.services.description}
+- [Luxury](${u('luxury', 'en')}): ${e.luxury.description}
+- [About](${u('about', 'en')}): ${e.about.description}
+- [Contact](${u('contact', 'en')})
+
+## Optional
+
+- [Texto completo do site](${SITE}/llms-full.txt): todos os serviços, problemas habituais, o que inclui e a área de luxo, num só ficheiro
+`;
+}
+
+// llms-full.txt: o conteúdo completo das páginas em português, em Markdown simples.
+function llmsFull() {
+  const t = content.pt;
+  const L = t.luxury;
+  const list = (a) => a.map((x) => `- ${x}`).join('\n');
+  const out = [];
+  out.push(`# ${config.brand}: texto completo\n\n> Consultoria em hotelaria e restauração para proprietários e investidores de hotéis e restaurantes em Portugal. Fonte: ${SITE}/`);
+  out.push(`## ${t.home.hero.title}\n\n${t.home.hero.text}\n\n«${t.home.hero.quote}»`);
+  const aud = t.home.audiences;
+  out.push(`## ${aud.title}\n\n### ${aud.hotels.title}\n\n${aud.hotels.text}\n\n${list(aud.hotels.items)}\n\n### ${aud.restaurants.title}\n\n${aud.restaurants.text}\n\n${list(aud.restaurants.items)}`);
+  out.push(`## ${t.services.h1}\n\n${t.services.intro}`);
+  for (const it of t.services.items) {
+    out.push(`### ${it.title}\n\n${it.intro}\n\n${t.services.forLabel} ${it.tags.map((tg) => t.services.tags[tg].toLowerCase()).join(` ${t.services.and} `)}.\n\n**${t.services.problems}**\n\n${list(it.problems)}\n\n**${t.services.includes}**\n\n${list(it.includes)}`);
+  }
+  out.push(`## ${L.h1}\n\n${L.intro}\n\n**${L.problemsTitle}**\n\n${list(L.problems)}`);
+  out.push(`### ${L.lqa.title}\n\n${L.lqa.text.join('\n\n')}\n\n**${L.lqa.howTitle}**\n\n${list(L.lqa.how)}\n\n${L.lqa.note}`);
+  out.push(`### ${L.guest.title}\n\n${L.guest.intro}\n\n${L.guest.items.map((x) => `- **${x.t}**: ${x.d}`).join('\n')}`);
+  out.push(`### ${L.pricing.title}\n\n${L.pricing.intro}\n\n${list(L.pricing.items)}`);
+  out.push(`### ${L.channels.title}\n\n${L.channels.intro}\n\n${L.channels.groups.map((g) => `**${g.t}**\n\n${list(g.items)}`).join('\n\n')}`);
+  out.push(`### ${L.more.title}\n\n${L.more.items.map((x) => `- **${x.t}**: ${x.d}`).join('\n')}`);
+  out.push(`## ${t.home.approach.title}\n\n${t.home.approach.principles.map((p) => `- **${p.title}**: ${p.text}`).join('\n')}`);
+  out.push(`## ${t.home.method.title}\n\n${t.home.method.steps.map((st, n) => `${n + 1}. **${st.title}**: ${st.text}`).join('\n')}`);
+  out.push(`## Quem somos: ${config.person}\n\n${t.about.role}\n\n${t.about.bio.join('\n\n')}`);
+  out.push(`## Contacto\n\n${t.finalCta.text}\n\n- Email: ${config.email}\n- Telefone e WhatsApp: ${config.phone}\n- LinkedIn: ${config.linkedin}\n- Página de contacto: ${SITE}/${PAGES.contact.pt}\n- Empresa: ${config.company.legalName}, NIF ${config.company.nif}, ${config.company.address}`);
+  return out.join('\n\n') + '\n';
+}
+
 const builders = {
   home: (l) => ({ title: content[l].home.title, description: content[l].home.description, body: homeBody(l) }),
   services: (l) => ({ title: content[l].services.title, description: content[l].services.description, body: servicesBody(l) }),
@@ -657,6 +796,8 @@ for (const lang of ['pt', 'en']) {
 
 writeFileSync(join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, 'llms.txt'), llmsTxt());
+writeFileSync(join(OUT, 'llms-full.txt'), llmsFull());
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`Site gerado em ${OUT} (${urls.length} páginas).`);
