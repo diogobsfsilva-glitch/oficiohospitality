@@ -14,7 +14,7 @@
   --color-accent: oklch(77% 0.12 82); --color-accent-2: oklch(84% 0.12 84); --color-accent-ink: oklch(19% 0.02 80); --color-focus: oklch(80% 0.18 84);
   --font-display: "Spectral", Georgia, ui-serif, serif; --font-body: "Spectral", Georgia, ui-serif, serif; --font-outlier: var(--font-body);
   --display-weight: 400; --body-weight: 300; --strong-weight: 500;
-  --nav-height: 76px;
+  --nav-height: 88px;
   --radius-card: 0px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;
 }
